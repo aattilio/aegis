@@ -1,28 +1,18 @@
 sequenceDiagram
-  accTitle: Diagramma di sequenza per UC-02 Consultare un luogo
-  accDescr {
-    L’utente seleziona un luogo. Il controllo recupera dettaglio e caratteristiche di accessibilità, applica la valutazione di freschezza e gestisce luogo non trovato.
-  }
-  actor U as Ospite / Utente registrato
-  participant UI as WebInterface
-  participant API as PlacesAccessibilityAPI
-  participant UC as GetPlaceAccessibilityControl
-  participant P as Place
-  participant AF as AccessibilityFeature
-  U->>UI: Seleziona un luogo su mappa o elenco
-  UI->>API: Richiede dettaglio luogo (placeId)
-  API->>UC: getPlaceDetails(placeId)
-  UC->>P: findById(placeId)
-  alt Luogo trovato
-    P-->>UC: Dati luogo
-    UC->>AF: getFeaturesAndCheckFreshness(placeId)
-    AF-->>UC: Caratteristiche (verificate o Sconosciute)
-    UC-->>API: Scheda dettaglio completa
-    API-->>UI: Dati luogo e accessibilità
-    UI-->>U: Mostra caratteristiche, fonte e aggiornamento
-  else Luogo non trovato
-    P-->>UC: NotFound
-    UC-->>API: Errore luogo inesistente
-    API-->>UI: 404 Not Found
-    UI-->>U: Mostra avviso luogo non trovato
+  accTitle: Interazione prevista per UC-01
+  accDescr: L’ospite inserisce indirizzo email e password. Il sistema controlla l’indirizzo, invia la verifica e attiva l’account al termine. Un indirizzo già registrato viene rifiutato con un messaggio chiaro.
+  actor O as Ospite
+  participant UI as Interfaccia
+  participant SYS as AEGIS
+  participant DB as Database
+  O->>UI: Inserisce indirizzo email e password
+  UI->>SYS: Invia la richiesta di registrazione
+  SYS->>DB: Controlla se l’indirizzo è già registrato
+  alt Indirizzo non registrato
+    SYS->>DB: Crea l’account in attesa di verifica
+    SYS-->>O: Invia la richiesta di verifica dell’indirizzo
+    O->>SYS: Conferma l’indirizzo
+    SYS-->>O: Attiva l’account
+  else Indirizzo già registrato
+    SYS-->>O: Rifiuta la registrazione con un messaggio chiaro
   end

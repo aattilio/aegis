@@ -1,48 +1,17 @@
 sequenceDiagram
-  accTitle: Diagramma di sequenza per UC-06 Aggiornare una fonte
-  accDescr {
-    L’amministratore avvia la sincronizzazione. Il controllo acquisisce il dataset, esegue i controlli di qualità, pubblica atomicamente i dati validi o registra l’errore mantenendo i dati precedenti.
-  }
-  actor A as Amministratore
-  participant UI as WebInterface
-  participant API as SourceAdminAPI
-  participant UC as SynchronizeSourceControl
-  participant DS as DataSourceAdapter
-  participant SS as SourceSync
-  A->>UI: Avvia sincronizzazione fonte
-  UI->>API: Richiede sync (sourceId)
-  API->>API: Verifica sessione e ruolo ADMINISTRATOR
-  alt Utente non autorizzato
-    break Accesso negato
-      API-->>UI: 401 Unauthorized / 403 Forbidden
-      UI-->>A: Mostra errore di accesso
-    end
-  else Utente autorizzato
-    API->>UC: synchronize(sourceId)
-  end
-  UC->>DS: fetchLatestDataset(sourceId)
-  alt Fonte non raggiungibile
-    DS-->>UC: Errore acquisizione
-    UC->>SS: <<create>> recordSyncFailure(sourceId, error)
-    SS-->>UC: Errore registrato
-    UC-->>API: Errore sincronizzazione
-    API-->>UI: Messaggio di errore
-    UI-->>A: Segnala fallimento, dati attivi invariati
-  else Dataset acquisito
-    DS-->>UC: Pacchetto dati e versione
-    UC->>UC: Verifica formato, chiavi e coerenza geografica
-    alt Controlli superati
-      Note over UC,SS: Pubblicazione atomica
-      UC->>SS: <<create>> recordSyncSuccess(sourceId, version)
-      SS-->>UC: Esito registrato
-      UC-->>API: Sincronizzazione completata
-      API-->>UI: Conferma aggiornamento
-      UI-->>A: Mostra stato aggiornato della fonte
-    else Dati corrotti o incoerenti
-      UC->>SS: <<create>> recordSyncFailure(sourceId, error)
-      SS-->>UC: Errore registrato
-      UC-->>API: Errore validazione
-      API-->>UI: Messaggio di errore
-      UI-->>A: Segnala fallimento, dati attivi invariati
-    end
+  accTitle: Interazione prevista per UC-05
+  accDescr: L’utente apre un’area o un luogo e vede le segnalazioni presenti con la distinzione tra confermate e in attesa. Con il codice univoco consulta lo stato di una segnalazione senza esporre i dati dell’autore.
+  actor U as Ospite o Utente registrato
+  participant UI as Interfaccia
+  participant SYS as AEGIS
+  participant DB as Database
+  U->>UI: Apre un’area o un luogo
+  UI->>SYS: Richiede le segnalazioni
+  SYS->>DB: Recupera le segnalazioni dell’area
+  SYS-->>UI: Restituisce le segnalazioni con lo stato
+  UI-->>U: Distingue le segnalazioni confermate da quelle in attesa
+  opt Tracking tramite codice
+    U->>UI: Inserisce il codice ricevuto
+    UI->>SYS: Consulta lo stato della segnalazione
+    SYS-->>U: Mostra lo stato senza i dati personali dell’autore
   end

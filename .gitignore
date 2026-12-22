@@ -8,4 +8,3 @@ build/
 target/
 exports/
 config/documentation/node_modules/
-/generated/

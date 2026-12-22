@@ -1,41 +1,57 @@
 # AEGIS
 
-Documentazione per una piattaforma di mobilità urbana accessibile. L'applicazione non è implementata e non dispone di build o test applicativi.
+Documentazione di progetto per una piattaforma di mobilità urbana accessibile.
 
-## Documenti e sorgenti
+## Stato
+
+Il repository contiene i sorgenti LaTeX di RAD e SDD e gli strumenti per generare immagini Mermaid e compilare i PDF. L’applicazione AEGIS non è implementata e non dispone di build o test applicativi. Requisiti e architettura descrivono il sistema proposto. Le decisioni ancora da confermare sono indicate nei documenti.
+
+## Documenti
 
 | Percorso | Contenuto |
 |---|---|
-| `docs/RAD.md` | Analisi dei requisiti, attori, casi d'uso e criteri di accettazione. |
-| `docs/content/sdd.json` | Contenuto strutturato del documento di progettazione. |
-| `script/genera_docx.py` | Generatore DOCX riutilizzabile basato su blocchi JSON. |
-| `docs/diagrams/` | Sorgenti Mermaid per i diagrammi RAD e SDD. |
-| `docs/assets/` | Asset grafici dei documenti. |
-| `script/genera_immagini.ps1` | Generazione immagini Mermaid su Windows. |
+| `docs/latex/RAD.tex` | Sorgente LaTeX del documento di Analisi dei Requisiti: attori, casi d'uso, requisiti e criteri di accettazione. |
+| `docs/latex/SDD.tex` | Sorgente LaTeX del documento di Progettazione del Sistema: componenti, dati, flussi di controllo e verifiche. |
+| `docs/diagrams/` | Sorgenti Mermaid dei diagrammi inclusi nei documenti. |
+| `docs/images/` | Immagini dei diagrammi generate dai sorgenti Mermaid. |
+| `docs/latex/figure/` | Grafiche di copertina dei documenti. |
 | `docs/template/` | Template documentali di riferimento. |
-| `config/documentation/` | Toolchain e configurazione Mermaid. |
+| `config/documentation/` | Configurazione e strumenti per i diagrammi. |
 
-## Generazione di immagini e DOCX
+I documenti LaTeX si compilano da sorgente: dopo ogni modifica ai diagrammi o alle immagini, rigenerare gli artefatti con `make images` e controllarli. Il repository non esegue controlli automatici di conformità dei documenti.
 
-Le versioni degli strumenti sono dichiarate in `mise.toml`. Su Linux o macOS installare `mise`, quindi predisporre Mermaid CLI e Chromium headless:
+## Generazione delle immagini e compilazione dei PDF
+
+La toolchain usa le versioni di Node.js e Tectonic dichiarate in `mise.toml` e nel Makefile. Installare `mise` e rendere disponibile il comando nel `PATH`. Per installare i componenti necessari a Mermaid e Chromium headless, eseguire:
 
 ```sh
 make install-image-tools
-make docx
 ```
 
-Il generatore crea il documento DOCX da `docs/content/sdd.json` e incorpora le immagini generate. Salva immagini e documento in `generated/images/` e `generated/docx/`. La directory `generated/` è esclusa da Git.
-Per generare solo le immagini, eseguire `make images`.
+Generare le immagini dei diagrammi con:
 
-Su Windows eseguire lo script PowerShell per generare le immagini e poi il generatore DOCX:
-
-```powershell
-.\script\genera_immagini.ps1
-mise exec -- uv run --with python-docx==1.2.0 python script/genera_docx.py
+```sh
+make images
 ```
 
-Esaminare manualmente le immagini e il DOCX prima di condividerli. Questi comandi non eseguono test applicativi.
+Le immagini sono salvate in `docs/images/`. Il target genera le immagini ma non esegue test applicativi. Compilare i PDF con Tectonic a partire dai sorgenti in `docs/latex/`, così i riferimenti alle immagini vengono risolti:
+
+```sh
+make pdf
+```
+
+I PDF risultanti sono salvati in `output/pdf/`.
+
+Prima di condividere la relazione, esaminare le immagini e le pagine generate.
+
+## Struttura del repository
+
+| Percorso | Contenuto |
+|---|---|
+| `src/` | Codice applicativo, attualmente assente. |
+| `.agents/skills/` | Istruzioni di lavoro specifiche del progetto. |
+| `.github/` | Configurazione versionata del repository. |
 
 ## Segnalazioni
 
-Per bug e richieste consultare le [issue aperte](https://github.com/kairosci/aegis/issues). Per le vulnerabilità usare il report privato GitHub. Prima di condividere log o esempi, rimuovere credenziali, token, dati personali e codici di tracking.
+Per bug e richieste consultare le [issue aperte](https://github.com/kairosci/aegis/issues). Per le vulnerabilità usare il report privato GitHub. Prima di condividere esempi o log, rimuovere credenziali, token, dati personali e codici di tracking.

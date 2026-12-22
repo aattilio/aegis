@@ -7,20 +7,21 @@ PUPPETEER_BIN ?= config/documentation/node_modules/.bin/puppeteer
 MERMAID ?= $(TOOL) $(MERMAID_BIN)
 PUPPETEER ?= $(TOOL) $(PUPPETEER_BIN)
 PUPPETEER_CONFIG ?=
-IMAGE_DIR ?= generated/images
+IMAGE_DIR ?= docs/images
 IMAGE_SIZE ?= 1600
 IMAGE_SCALE ?= 2
 WORD_DIAGRAM_CONFIG ?= config/documentation/mermaid-word.json
+TECTONIC ?= $(MISE) x http:tectonic@0.17.0 -- tectonic
 
 .DEFAULT_GOAL := help
-.PHONY: help install-tools install-image-tools check-node check-mermaid images docx
+.PHONY: help install-tools install-image-tools check-node check-mermaid images pdf
 
 help:
 	@printf '%s\n' \
 	  'make install-tools       Install the pinned toolchain from mise.toml' \
 	  'make install-image-tools Install Mermaid CLI and Chromium headless' \
 	  'make images              Generate RAD and SDD diagram images in $(IMAGE_DIR)' \
-	  'make docx                Generate generated/docx/SDD.docx from JSON content'
+	  'make pdf                 Compile docs/latex RAD and SDD with Tectonic into output/pdf'
 
 install-tools:
 	$(MISE) install
@@ -67,5 +68,7 @@ images: check-mermaid
 	done; \
 	$(TOOL) node config/documentation/render-word-images.mjs "$$temporary_dir/rad" "$$temporary_dir/sdd" "$(IMAGE_DIR)"
 
-docx: images
-	$(TOOL) uv run --with 'python-docx==1.2.0' python3 script/genera_docx.py
+pdf:
+	@mkdir -p output/pdf
+	cd docs/latex && $(TECTONIC) --outdir ../../output/pdf RAD.tex
+	cd docs/latex && $(TECTONIC) --outdir ../../output/pdf SDD.tex

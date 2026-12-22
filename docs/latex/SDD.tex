@@ -1,0 +1,684 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  a4paper,
+  oneside,
+  openany,
+]{book}
+\usepackage[table]{xcolor}
+\definecolor{tabellaTestata}{HTML}{DBEEF5}
+\definecolor{tabellaFondo}{HTML}{F1F7FA}
+\definecolor{parthenopeBlu}{HTML}{1D3053}
+\definecolor{parthenopeCiano}{HTML}{00A9CE}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array,multirow}
+\usepackage{caption}
+
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\preto\section{\clearpage}
+\IfFileExists{needspace.sty}{\usepackage{needspace}\preto\subsection{\needspace{10\baselineskip}}}{}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[italian]{babel}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\captionsetup{font=small, labelfont=bf, skip=8pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\arrayrulewidth}{0.45pt}
+\arrayrulecolor{parthenopeCiano}
+\makeatletter
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\vspace*{22\p@}}{}{}
+\patchcmd{\@makeschapterhead}{\vskip 40\p@}{\vskip 22\p@}{}{}
+\makeatother
+\newenvironment{tavolaverticale}
+  {\clearpage\def\altezzadiagramma{.67\textheight}}
+  {\clearpage}
+\newenvironment{tavolaorizzontale}
+  {\begin{landscape}\def\altezzadiagramma{.63\textwidth}}
+  {\end{landscape}}
+\newcommand{\diagramma}[3]{%
+  \begin{center}
+  \includegraphics[width=\linewidth,height=\altezzadiagramma,keepaspectratio]{#1}
+  \captionof*{figure}{Figura #2. #3}
+  \end{center}
+}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+\pagestyle{plain}
+
+\hypersetup{pdftitle={AEGIS: Documento di Progettazione del Sistema (SDD)},pdfauthor={Alessio Attilio, Michela Rita Brancaccio, Andrea Plini},pdflang={it-IT},hidelinks}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent\includegraphics[width=.73\textwidth,height=32mm,keepaspectratio]{figure/parthenope-blu.pdf}\par
+\vspace{9mm}
+\noindent{\color{parthenopeCiano}\rule{\textwidth}{1.2pt}}\par
+\vfill
+{\raggedright
+  {\fontsize{64}{67}\selectfont\bfseries\color{parthenopeBlu} AEGIS\par}
+  \vspace{4mm}
+  {\LARGE\color{parthenopeBlu} Documento di Progettazione del Sistema\par}
+  \vspace{10mm}
+  {\large Ingegneria del Software e Interazione Uomo-Macchina\par}
+}
+\vfill
+\noindent{\color{parthenopeCiano}\rule{\textwidth}{.6pt}}\par
+\vspace{5mm}
+\noindent\begin{minipage}[t]{.60\textwidth}
+  {\small\sffamily\bfseries\color{parthenopeBlu} CANDIDATI\par}
+  \vspace{2mm}
+  {\small
+  Alessio Attilio \hfill Matricola 0124003283\par
+  Michela Rita Brancaccio \hfill Matricola 0124003449\par
+  Andrea Plini \hfill Matricola 0124003364\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\textwidth}
+  {\small\sffamily\bfseries\color{parthenopeBlu} DOCENTE\par}
+  Prof.ssa Mariacarla Staffa
+\end{minipage}\par
+\vspace{6mm}
+{\small Anno accademico 2026/2027\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\renewcommand{\contentsname}{Sommario}
+\setcounter{tocdepth}{3}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% --- INIZIO CORPO GENERATO ---
+\section{INTRODUZIONE}\label{introduzione}
+
+\subsection{1.1 SCOPO DEL SISTEMA}\label{scopo-del-sistema}
+
+Il documento descrive l'architettura di AEGIS e motiva le scelte di progettazione che abbiamo adottato. Per ogni componente indichiamo la responsabilità, i dati scambiati con gli altri componenti e la verifica prevista. Le scelte che dipendono da elementi non ancora dimostrabili sono dichiarate come tali, insieme alla prova che le chiuderà.
+
+\subsection{1.2 OBIETTIVI DI PROGETTAZIONE}\label{obiettivi-di-progettazione}
+
+La progettazione di AEGIS applica i principi classici dell'ingegneria del software. Ogni principio è collegato alla decisione corrispondente e alla verifica che ne controlla il risultato:
+
+\begin{itemize}
+\item \textbf{Rigore e formalità.} Requisiti, casi d'uso, stati e criteri di accettazione sono identificati e restano quelli del RAD. La verifica prevista è la revisione della tracciabilità tra requisiti, moduli e prove.
+\item \textbf{Separazione degli interessi.} Presentazione, casi d'uso, dominio e adattatori hanno responsabilità distinte. La verifica prevista è la revisione delle dipendenze e dei contratti tra moduli.
+\item \textbf{Modularità e information hiding.} Database, dati di accessibilità, routing, notifiche e allegati sono raggiunti tramite adattatori con contratti definiti. La verifica prevista è la sostituzione di un adattatore in ambiente di verifica senza toccare le regole di dominio.
+\item \textbf{Anticipazione del cambiamento.} Le scelte non confermate (soglie, frequenze, strumenti di scansione) restano parametri di configurazione. La verifica prevista è il controllo che il cambiamento del parametro non richieda modifiche al codice.
+\item \textbf{Incrementalità.} Le funzioni sono pianificate in incrementi con criteri di accettazione distinti. La verifica prevista è la revisione e l'accettazione dei risultati prima di pianificare l'incremento successivo.
+\end{itemize}
+
+I principi provengono dai capitoli 3 e 4 di Ghezzi, Jazayeri e Mandrioli.
+
+\subsection{1.3 DEFINIZIONI, ACRONIMI E ABBREVIAZIONI}\label{definizioni-acronimi-e-abbreviazioni}
+
+Le sigle ricorrenti nel documento:
+
+\begin{itemize}
+\item RAD: Documento di Analisi dei Requisiti di AEGIS.
+\item WCAG 2.1: linee guida di accessibilità dei contenuti web, livello AA.
+\item GDPR: Regolamento (UE) 2016/679 sulla protezione dei dati.
+\end{itemize}
+
+Le definizioni complete sono raccolte nel \hyperref[glossario]{glossario}.
+
+\subsection{1.4 RIFERIMENTI}\label{riferimenti}
+
+I termini citati in questa sezione sono definiti nel \hyperref[glossario]{glossario}. Qui riportiamo solo le fonti consultate.
+
+\begin{itemize}
+\item \href{RAD.pdf}{RAD: Documento di Analisi dei Requisiti}.
+\item \href{https://flask.palletsprojects.com/}{Documentazione Flask}.
+\item \href{https://flask.palletsprojects.com/en/stable/deploying/}{Distribuzione Flask in produzione}.
+\item \href{https://docs.sqlalchemy.org/}{Documentazione SQLAlchemy}.
+\item \href{https://www.pythonanywhere.com/}{PythonAnywhere}.
+\item \href{https://leafletjs.com/}{Leaflet} e \href{https://getbootstrap.com/}{Bootstrap}.
+\item \href{https://www.w3.org/TR/WCAG21/}{WCAG 2.1 livello AA}.
+\item \href{https://eur-lex.europa.eu/eli/reg/2016/679/oj}{Regolamento (UE) 2016/679} (GDPR).
+\item Ghezzi, C., Jazayeri, M., Mandrioli, D. \emph{Ingegneria del software: Fondamenti e principi}, 21ª edizione, Pearson: la progettazione applica modularità, separazione degli interessi, information hiding, gestione delle anomalie e raffinamento per passi successivi.
+\end{itemize}
+
+\subsection{1.5 PANORAMICA}\label{panoramica}
+
+Il documento procede così:
+
+\begin{itemize}
+\item Capitolo 2: la situazione di partenza.
+\item Capitolo 3: l'architettura proposta, con moduli, nodi, dati, accessi e comportamento.
+\item Capitolo 4: i servizi offerti dai sottosistemi.
+\item Capitolo 5: il glossario dei termini usati nel documento.
+\end{itemize}
+
+\section{SISTEMA CORRENTE}\label{sistema-corrente}
+
+AEGIS è un progetto nuovo: non esiste un'applicazione precedente da migrare e nel repository è presente solo la documentazione. L'architettura descritta in questo documento è quella che abbiamo progettato per il prototipo del corso. Il sistema risponde a un problema concreto: chi deve spostarsi a Napoli non ha uno strumento unico per conoscere l'accessibilità di mezzi e luoghi. Le cause sono:
+
+\begin{itemize}
+\item i bollettini sui siti istituzionali sono statici e raramente aggiornati sui guasti improvvisi;
+\item le informazioni informali circolano sui social senza controllo.
+\end{itemize}
+
+\section{SISTEMA PROPOSTO}\label{sistema-proposto}
+
+\subsection{3.1 PANORAMICA}\label{panoramica-1}
+
+AEGIS è un'applicazione web progettata per un deploy su un unico ambiente di hosting. Il sistema è composto da:
+
+\begin{itemize}
+\item un programma Python basato sul framework Flask, che gestisce le pagine visualizzate dagli utenti e le API REST, cioè le interfacce con cui il browser e altre applicazioni scambiano dati in formato JSON;
+\item un database SQLite, database relazionale contenuto in un unico file, cui il programma accede tramite SQLAlchemy, che genera le query SQL dalle classi del dominio;
+\item una cartella privata, non accessibile al pubblico, che archivia le immagini allegate alle segnalazioni.
+\end{itemize}
+
+L'applicazione è pubblicata su PythonAnywhere: il server della piattaforma esegue il programma tramite WSGI, lo standard con cui un server avvia un'applicazione Python, e lo rende raggiungibile dal browser. Le operazioni lente sono eseguite da attività pianificate, cioè a intervalli programmati, e non durante le richieste degli utenti:
+
+\begin{itemize}
+\item invio delle notifiche;
+\item recupero dei caricamenti incompleti.
+\end{itemize}
+
+Nelle pagine:
+
+\begin{itemize}
+\item la mappa è disegnata da Leaflet e lo stile grafico è fornito da Bootstrap;
+\item accanto alla mappa è sempre presente un elenco testuale con le stesse informazioni;
+\end{itemize}
+
+La consultazione della mappa e il tracking di una segnalazione tramite il suo codice non richiedono un account. L'invio di segnalazioni, le funzioni personali e la moderazione richiedono l'autenticazione con uno dei due ruoli: Utente registrato o Amministratore.
+
+\subsection{3.2 DECOMPOSIZIONE DEL SISTEMA}\label{decomposizione-del-sistema}
+
+Il sistema è suddiviso in moduli, ciascuno con una responsabilità definita. I moduli di dominio contengono le regole del problema. Interfaccia e integrazioni li collegano al browser, ai servizi esterni e all'infrastruttura.
+
+I moduli di dominio:
+
+\begin{itemize}
+\item \textbf{Places} gestisce luoghi, fermate e stazioni ed esegue le ricerche per area geografica da cui partono consultazione e pianificazione dei percorsi.
+\item \textbf{Accessibility} conserva le informazioni di accessibilità di ogni luogo con fonte e data di osservazione: un'informazione più vecchia di 30 giorni è trattata dal sistema come sconosciuta.
+\item \textbf{Routing} controlla le richieste di percorso, richiede l'itinerario al servizio esterno di calcolo, classifica ogni tratto e ordina le alternative.
+\item \textbf{Reports} crea le segnalazioni, genera il codice di tracking e restituisce quelle di una zona.
+\item \textbf{Moderation} applica le decisioni dei moderatori annotandole in una cronologia di sola aggiunta e gestisce la coda delle segnalazioni in attesa.
+\item \textbf{Identity} gestisce la registrazione con verifica dell'indirizzo email, l'autenticazione, i ruoli, i preferiti e le notifiche.
+\end{itemize}
+
+Intorno al dominio:
+
+\begin{itemize}
+\item \textbf{Integrations} contiene gli adattatori, i componenti che comunicano con il servizio di calcolo dei percorsi, il canale di notifica e la cartella privata degli allegati.
+\item \textbf{Web} fornisce le pagine: la mappa, gli elenchi testuali, i moduli e il pannello di moderazione.
+\item \textbf{Le attività pianificate} eseguono a intervalli programmati l'invio delle notifiche e la riconciliazione dei caricamenti incompleti.
+\item \textbf{Runtime e Operations} gestisce configurazione, segreti, copie di sicurezza e log, senza partecipare alle funzioni degli utenti.
+\end{itemize}
+
+Ogni funzione attraversa pochi moduli, e la verifica è pianificata di conseguenza:
+
+\begin{itemize}
+\item la consultazione passa per Web, Places, Accessibility e Routing: le prove confrontano mappa ed elenco testuale, coprono i dati mancanti o scaduti e controllano la navigazione con la sola tastiera;
+\item l'invio delle segnalazioni passa per Reports e Identity: le prove coprono accessi non autorizzati, allegati al limite di dimensione e invii ripetuti;
+\item la moderazione passa per Moderation e Identity: le prove controllano le transizioni ammesse e rifiutate e il mantenimento della cronologia;
+\end{itemize}
+
+Nel codice sorgente le separazioni sono le stesse:\label{struttura-del-codice-sorgente}
+
+\begin{itemize}
+\item le pagine sono organizzate in blueprint, i moduli di Flask che raggruppano gli indirizzi;
+\item le regole dei casi d'uso sono nei servizi;
+\item il dominio è descritto dai modelli SQLAlchemy;
+\item soltanto gli adattatori accedono al database, ai servizi esterni e alla cartella privata.
+\end{itemize}
+
+Le API per luoghi, percorsi e segnalazioni sono documentate con OpenAPI, che specifica anche la struttura degli errori e dei dati scambiati. Le notifiche non vengono inviate durante la transazione di moderazione: la transazione le registra in una coda (l'outbox) e un'attività pianificata le invia successivamente (§3.6.3).
+
+\subsubsection{3.2.1 DIAGRAMMA DEI MODULI}\label{diagramma-dei-moduli}
+
+Nella figura seguente è mostrata la decomposizione logica del sistema, con i moduli di dominio e le loro dipendenze architetturali.
+
+\begin{tavolaverticale}
+\diagramma{../images/sdd1.png}{3.1}{Diagramma dei moduli e delle dipendenze architetturali}
+\end{tavolaverticale}
+
+\subsection{3.3 HARDWARE/SOFTWARE MAPPING}\label{hardwaresoftware-mapping}
+
+L'ambiente di AEGIS è composto da pochi nodi, mostrati nella figura seguente:
+
+\begin{itemize}
+\item \textbf{Browser} desktop o mobile: consulta la mappa e le viste testuali.
+\item \textbf{PythonAnywhere}: esegue l'applicazione Flask tramite il proprio server WSGI e le attività pianificate nello stesso ambiente.
+\item \textbf{Database SQLite}: conserva tutti i dati transazionali ed è raggiunto con query parametrizzate tramite SQLAlchemy.
+\item \textbf{Directory privata degli allegati}: contiene i file caricati e non è pubblicata come contenuto statico.
+\item \textbf{Servizi esterni}: il provider di routing e il canale di notifica, raggiunti tramite HTTPS.
+\end{itemize}
+
+\begin{tavolaverticale}
+\diagramma{../images/sdd2.png}{3.2}{Diagramma di deployment dei nodi di sistema, con PythonAnywhere}
+\end{tavolaverticale}
+
+Le connessioni tra i nodi:
+
+\begin{itemize}
+\item il browser comunica soltanto con PythonAnywhere tramite HTTPS;
+\item l'applicazione e le attività pianificate leggono e scrivono il database SQLite con query parametrizzate tramite SQLAlchemy;
+\item l'applicazione e le attività pianificate accedono agli allegati nella directory privata, che il server non pubblica come contenuto statico;
+\item l'applicazione comunica con il provider di routing e il canale di notifica tramite HTTPS. Le attività pianificate contattano il canale di notifica.
+\end{itemize}
+
+Gestione operativa:
+
+\begin{itemize}
+\item le credenziali e i segreti non sono contenuti nel codice: PythonAnywhere li fornisce al programma come variabili d'ambiente, lette all'avvio;
+\item le copie di sicurezza comprendono il database e la directory degli allegati: prima del pilota ne proveremo il ripristino completo;
+\item la frequenza delle attività pianificate è un parametro di configurazione, da definire in base al volume reale dei dati.
+\end{itemize}
+
+\subsection{3.4 GESTIONE DEI DATI PERSISTENTI}\label{gestione-dei-dati-persistenti}
+
+AEGIS conserva i dati in due posti, entrambi all'interno di PythonAnywhere:
+
+\begin{itemize}
+\item \textbf{Database SQLite}: unico archivio transazionale, come previsto dai vincoli del RAD, con accesso tramite SQLAlchemy.
+\item \textbf{Directory privata}: contiene gli allegati caricati, fuori dalle viste statiche e accessibili solo dopo i controlli.
+\end{itemize}
+
+L'accesso al database avviene tramite SQLAlchemy, che mappa le classi di dominio sulle tabelle e gestisce le transazioni. Una transazione è un gruppo di scritture salvate tutte insieme o per niente: SQLite le esegue una alla volta, quindi manteniamo le transazioni brevi ed eseguiamo le chiamate ai servizi esterni solo fuori transazione.
+
+\subsubsection{3.4.1 SQLITE E STRUTTURA RELAZIONALE}\label{sqlite-e-struttura-relazionale}
+
+Il database conserva luoghi, fermate, stazioni, informazioni di accessibilità, fonti, account, preferiti, segnalazioni, eventi, allegati e prenotazioni degli invii. Le tabelle principali sono \texttt{place}, \texttt{accessibility\_feature}, \texttt{data\_source}, \texttt{report}, \texttt{report\_event}, \texttt{report\_attachment}, \texttt{report\_submission}, \texttt{user\_account}, \texttt{favorite\_place} e \texttt{notification\_outbox}:
+
+\begin{itemize}
+\item \texttt{notification\_outbox} contiene le notifiche in attesa di invio;
+\item la soglia dei 30 giorni è un parametro di configurazione, non una costante del codice: può essere modificata senza intervenire sul programma.
+\end{itemize}
+
+SQLite non offre tipi e indici geospaziali, quindi:
+
+\begin{itemize}
+\item la ricerca seleziona i luoghi dentro il rettangolo della zona richiesta e il programma calcola in Python le distanze necessarie;
+\item l'itinerario è calcolato dal servizio esterno di routing, e il sistema lo confronta con le informazioni di accessibilità disponibili;
+\item le richieste di percorso non vengono salvate nel database;
+\item il codice di tracking è conservato soltanto come impronta e non compare nei log;
+\item le immagini restano private fino ai controlli di sicurezza e all'associazione autorizzata alla segnalazione.
+\end{itemize}
+
+Regole di validità e integrità:
+
+\begin{itemize}
+\item le informazioni di accessibilità scadono 30 giorni dopo l'osservazione, come stabilito nel RAD;
+\item stato ed evento di moderazione sono salvati nella stessa transazione;
+\item le copie di sicurezza di database e allegati sono coordinate.
+\end{itemize}
+
+La prenotazione rende esplicito il confine durevole necessario alle ripetizioni dell'invio di una segnalazione.
+
+\subsubsection{3.4.2 ARCHIVIO PRIVATO DEGLI ALLEGATI}\label{archivio-privato-degli-allegati}
+
+Le immagini in formato JPEG, PNG o WebP, fino a 5 MB, sono salvate in una cartella privata, fuori dai file pubblicati dal server. Il caricamento procede in fasi:
+
+\begin{itemize}
+\item \textbf{Prenotazione.} Prima di scrivere il file, il sistema registra in \texttt{report\_attachment} l'intenzione di caricarlo e in \texttt{report\_submission} l'impronta della richiesta, cioè il riassunto digitale del suo contenuto. In questo modo gli invii simultanei e gli invii ripetuti con la stessa chiave sono riconosciuti e bloccati.
+\item \textbf{Controlli.} Il sistema verifica estensione, tipo dichiarato e firma del contenuto del file.
+\item \textbf{Conferma.} Se i controlli hanno esito positivo, una transazione SQLite collega il percorso privato del file alla segnalazione, registra l'evento iniziale e completa la prenotazione.
+\item \textbf{Visibilità.} Un allegato è visibile solo dopo l'associazione alla segnalazione e la verifica dei permessi del richiedente.
+\end{itemize}
+
+Il file e il database non condividono una transazione: per questo il caricamento è preceduto dalla prenotazione e concluso dalla conferma. Se la scrittura del file o la transazione falliscono:
+
+\begin{itemize}
+\item il file non viene esposto;
+\item un'attività pianificata individua i caricamenti incompleti e li recupera o li elimina;
+\item nel database restano solo metadati e percorsi, non i file.
+\end{itemize}
+
+Lo strumento di controllo antivirus attivabile su PythonAnywhere, e il suo comportamento quando è indisponibile, restano da definire prima del rilascio.
+
+Nell'invio di una segnalazione (UC-04):
+
+\begin{itemize}
+\item il controllo del ruolo precede la prenotazione;
+\item prenotazione e intento dell'allegato sono salvati in modo durevole prima degli effetti esterni;
+\item il file resta privato fino alla verifica del contenuto;
+\item quindi segnalazione, evento iniziale e completamento della prenotazione sono salvati nella stessa transazione;
+\item se la verifica o il salvataggio falliscono, la segnalazione non è creata e l'attività pianificata recupera o elimina il caricamento;
+\item chi ripete l'invio ottiene l'esito nell'ambito del proprio account.
+\end{itemize}
+
+\subsection{3.5 CONTROLLO ACCESSI E SICUREZZA}\label{controllo-accessi-e-sicurezza}
+
+I controlli sugli accessi sono applicati dal server, non dal browser. Le regole di accesso:
+
+\begin{itemize}
+\item la consultazione dei luoghi e il tracking di una segnalazione tramite codice sono pubblici;
+\item l'invio di segnalazioni, le funzioni personali e le operazioni amministrative richiedono autenticazione e il ruolo corretto;
+\item le pagine pubbliche non mostrano l'autore di una segnalazione né i suoi allegati, come richiedono i vincoli legali del RAD.
+\end{itemize}
+
+\subsubsection{3.5.1 AUTENTICAZIONE E IDENTITÀ}\label{autenticazione-e-identita}
+
+\begin{itemize}
+\item La registrazione richiede indirizzo email e password. L'account è attivato dopo la conferma dell'indirizzo.
+\item Le password non sono conservate in chiaro: il sistema ne memorizza soltanto l'hash, un riassunto dal quale non è possibile risalire alla password.
+\item Se email o password sono errate, il messaggio di errore non indica quale dei due campi non è corretto.
+\item Il codice di tracking funziona come credenziale: chi lo possiede consulta soltanto lo stato consentito della segnalazione.
+\item Il codice di tracking è lungo e casuale (128 bit di entropia), di cui il sistema memorizza solo l'impronta e che è escluso dai log.
+\item Prima dell'implementazione misureremo la sua resistenza ai tentativi di enumerazione.
+\end{itemize}
+
+\subsubsection{3.5.2 CONTROLLO DEGLI ACCESSI AI DATI}\label{controllo-degli-accessi-ai-dati}
+
+\begin{itemize}
+\item Ogni pagina protetta controlla sessione e ruolo sul server prima di produrre effetti.
+\item L'Utente registrato consulta e modifica solo i propri dati: preferiti, consensi e storico delle proprie segnalazioni.
+\item L'Amministratore modera le segnalazioni e consulta la coda.
+\item Le query al database usano parametri associati tramite SQLAlchemy: l'input dell'utente non è mai composto nel testo SQL.
+\end{itemize}
+
+\subsubsection{3.5.3 GESTIONE DELLE IMMAGINI}\label{gestione-delle-immagini}
+
+\begin{itemize}
+\item I caricamenti accettano soltanto file JPEG, PNG o WebP fino a 5 MB.
+\item Il sistema registra l'intenzione prima della scrittura del file.
+\item Il sistema controlla estensione, tipo dichiarato e contenuto reale, e rifiuta o mette in quarantena i file in cui questi elementi non coincidono.
+\item Un'immagine è scaricabile solo dopo l'associazione alla segnalazione e la verifica dei permessi del richiedente.
+\end{itemize}
+
+\subsubsection{3.5.4 PROTEZIONE DA ABUSI}\label{protezione-da-abusi}
+
+Il sistema limita il numero di richieste accettate (rate limiting) sulle pagine e sulle API di invio e di tracking. Le soglie numeriche dei due endpoint sono un parametro di configurazione, da definire con un test di carico. L'endpoint di tracking risponde sempre con lo stesso errore generico \texttt{404 Not Found}, sia per codici inesistenti sia per codici malformati, per non rivelare quali codici esistono.
+
+L'analisi dei rischi considera:
+
+\begin{itemize}
+\item i tentativi di enumerare i codici di tracking;
+\item le operazioni riservate eseguite senza autorizzazione;
+\item i caricamenti di file malevoli;
+\item l'iniezione di input nelle query;
+\item la divulgazione di dati personali;
+\item l'uso di dati di accessibilità incompleti o scaduti.
+\end{itemize}
+
+I controlli corrispondenti:
+
+\begin{itemize}
+\item la verifica sul server di identità e ruolo;
+\item risposte di tracking uniformi e limitate;
+\item il rate limiting;
+\item le query parametrizzate;
+\item i file privati con controlli di formato;
+\item la riduzione al minimo dei log;
+\item la pubblicazione atomica dei dati validati.
+\end{itemize}
+
+I controlli sono provati con tentativi negativi:
+
+\begin{itemize}
+\item accessi non autorizzati;
+\item enumerazione dei codici di tracking;
+\item file non validi;
+\item interruzioni di caricamento;
+\item ispezione di risposte e log.
+\end{itemize}
+
+Un dato mancante o scaduto, un percorso non verificato o un messaggio non percepibile possono indurre decisioni di viaggio non sicure. Per questo il sistema mostra l'incertezza in forma testuale e non si affida al solo colore della mappa. Le prove coprono dati assenti, scaduti e incoerenti, servizio di routing indisponibile, interruzioni, navigazione da tastiera e uso di tecnologie assistive.
+
+Restano da fissare con i dati reali del pilota:
+
+\begin{itemize}
+\item le soglie del rate limiting;
+\item lo strumento di controllo degli allegati attivabile nell'hosting.
+\end{itemize}
+
+Dati personali, tempi di conservazione e cancellazione restano al minimo previsto dalle regole del GDPR.
+
+\subsection{3.6 DECISIONI SUL FLUSSO DI CONTROLLO GLOBALE}\label{decisioni-sul-flusso-di-controllo-globale}
+
+\subsubsection{3.6.1 GESTIONE DELLA SESSIONE UTENTE}\label{gestione-della-sessione-utente}
+
+\begin{itemize}
+\item La consultazione di luoghi e il tracking restano accessibili senza autenticazione.
+\item Per le funzioni protette, Flask mantiene la sessione in un cookie firmato: le pagine protette controllano il ruolo dell'utente autenticato e il logout invalida la sessione.
+\item Le impostazioni della sessione (cookie sicuro, durata, scadenza) sono parametri di Flask, da fissare prima del rilascio.
+\end{itemize}
+
+\subsubsection{3.6.2 NAVIGAZIONE TRA VISTE}\label{navigazione-tra-viste}
+
+\begin{itemize}
+\item Le pagine coprono consultazione, pianificazione, segnalazioni e funzioni personali e amministrative.
+\item La mappa Leaflet è affiancata da una vista testuale con le stesse informazioni. Entrambe le viste sono navigabili con la tastiera e con uno screen reader.
+\end{itemize}
+
+\subsubsection{3.6.3 GESTIONE ASINCRONA ED EVENTI}\label{gestione-asincrona-ed-eventi}
+
+\begin{itemize}
+\item Le operazioni lunghe sono eseguite da attività pianificate, fuori dalle richieste interattive.
+\item Per gli allegati, il sistema registra l'intento in \texttt{report\_attachment} prima della scrittura del file: se la transazione della segnalazione fallisce, l'attività di riconciliazione recupera o elimina il file.
+\item Per le notifiche, la transazione di moderazione registra l'intenzione in \texttt{notification\_outbox} e un'attività pianificata le invia dopo aver ricontrollato i consensi: un errore di invio non annulla la decisione di moderazione e comporta solo un nuovo tentativo.
+\item I log e le metriche escludono credenziali, codici di tracking e dati personali non necessari.
+\item Le copie di sicurezza comprendono il database e la directory degli allegati.
+\item Le transazioni restano chiuse durante le chiamate ai servizi esterni.
+\end{itemize}
+
+\subsubsection{3.6.4 GESTIONE DEGLI ERRORI}\label{gestione-degli-errori}
+
+\begin{itemize}
+\item Gestori centralizzati di Flask traducono gli errori nei codici HTTP standard \texttt{400}, \texttt{401}, \texttt{403}, \texttt{404}, \texttt{429} e \texttt{500}.
+\item I messaggi per l'utente non contengono termini tecnici, indicano come procedere e sono percepibili dalle tecnologie assistive tramite \texttt{aria-live}.
+\item Le risposte non espongono stack trace né dettagli interni del database.
+\end{itemize}
+
+\subsection{3.7 CONDIZIONI LIMITE}\label{condizioni-limite}
+
+\subsubsection{3.7.1 UTENTE NON AUTENTICATO}\label{utente-non-autenticato}
+
+\begin{itemize}
+\item La consultazione pubblica di luoghi e percorsi resta disponibile senza autenticazione.
+\item Se un utente non autenticato richiede l'invio di una segnalazione o un'altra operazione protetta, il server risponde con HTTP 401 e indica come accedere alla funzione.
+\end{itemize}
+
+\subsubsection{3.7.2 LUOGO NON TROVATO O IDENTIFICATIVO NON VALIDO}\label{luogo-non-trovato-o-identificativo-non-valido}
+
+\begin{itemize}
+\item Se un identificativo non corrisponde a alcun luogo, il sistema restituisce un esito coerente, senza dati parziali.
+\item Se il luogo esiste ma le informazioni di accessibilità sono assenti, scadute o incoerenti, il sistema le presenta come sconosciute e non le usa come prova di accessibilità di un percorso.
+\end{itemize}
+
+\subsubsection{3.7.3 SEGNALAZIONI DUPLICATE}\label{segnalazioni-duplicate}
+
+\begin{itemize}
+\item Una segnalazione che descrive un caso già registrato può essere unita a quella esistente solo da un moderatore autorizzato.
+\item Il sistema conserva entrambe le segnalazioni, registra l'unione nello storico e non modifica gli eventi precedenti.
+\end{itemize}
+
+\subsubsection{3.7.4 INVII RIPETUTI}\label{invii-ripetuti}
+
+La ripetizione di un invio non deve produrre segnalazioni duplicate. Prima di ogni effetto esterno, una transazione registra in \texttt{report\_submission} la chiave dell'operazione, unica per account, e l'impronta dell'intera richiesta:
+
+\begin{itemize}
+\item se chiave e contenuto coincidono con una precedente, il sistema restituisce l'esito già ottenuto;
+\item se il contenuto differisce a parità di chiave, il tentativo è rifiutato;
+\item se un'operazione con la stessa chiave è in corso, non ne viene avviata un'altra in parallelo;
+\item l'esito è visibile soltanto all'account che ha effettuato la prenotazione.
+\end{itemize}
+
+Un codice di tracking inesistente o non valido non permette di enumerare le segnalazioni.
+
+\subsubsection{3.7.5 CARICAMENTO LENTO O ASSENZA DI RETE}\label{caricamento-lento-o-assenza-di-rete}
+
+\begin{itemize}
+\item Le pagine mostrano lo stato di caricamento e, quando la rete, le API o il servizio di routing non rispondono, un messaggio di errore accessibile, mai una pagina vuota.
+\item Un percorso di ripiego è sempre marcato come non verificato.
+\item Se non esistono percorsi compatibili, il sistema lo comunica esplicitamente, mostrando eventuali alternative con tratti non verificati.
+\end{itemize}
+
+\subsubsection{3.7.6 INPUT INCOMPLETI O INVALIDI}\label{input-incompleti-o-invalidi}
+
+\begin{itemize}
+\item Il server valida ogni input prima di produrre effetti: richieste di percorso, moduli e identificativi. Un upload non valido è rifiutato.
+\item Se la scrittura del file o la transazione falliscono, la prenotazione consente di riprovare o di ripulire senza generare duplicati.
+\item Se la transazione riesce ma la risposta si perde, il titolare dell'account recupera l'esito tramite la chiave, senza ripetere gli effetti.
+\end{itemize}
+
+\subsubsection{3.7.7 PERMESSI DI GEOLOCALIZZAZIONE NEGATI}\label{permessi-di-geolocalizzazione-negati}
+
+\begin{itemize}
+\item Se l'utente nega il permesso di geolocalizzazione, la ricerca e la pianificazione restano disponibili: l'interfaccia consente di inserire manualmente origine, destinazione o luogo.
+\item La posizione non è conservata oltre il necessario alla richiesta.
+\end{itemize}
+
+\section{SERVIZI DEL SOTTOSISTEMA}\label{servizi-del-sottosistema}
+
+\subsection{4.1 AUTENTICAZIONE UTENTE}\label{autenticazione-utente}
+
+\begin{itemize}
+\item Il modulo Identity gestisce registrazione, sessioni e autorizzazioni secondo le regole di §3.5.1.
+\item Il codice di tracking resta una credenziale pubblica limitata allo stato consentito della segnalazione.
+\end{itemize}
+
+\subsection{4.2 GESTIONE DEI LUOGHI}\label{gestione-dei-luoghi}
+
+\begin{itemize}
+\item Il modulo \texttt{places} seleziona nel database i luoghi dell'area richiesta, calcola in Python le eventuali distanze e restituisce coordinate e sintesi di accessibilità.
+\end{itemize}
+
+\subsection{4.3 INFORMAZIONI DI ACCESSIBILITÀ}\label{informazioni-di-accessibilita}
+
+\begin{itemize}
+\item Per la consultazione di un'area, il servizio \texttt{get\_place\_accessibility} recupera le informazioni del luogo e applica la regola di validità di §3.4.1.
+\item I dati assenti o scaduti sono presentati come sconosciuti, mentre fonte e data di osservazione restano visibili quando disponibili.
+\end{itemize}
+
+\subsection{4.4 PIANIFICAZIONE DEI PERCORSI}\label{pianificazione-dei-percorsi}
+
+\begin{itemize}
+\item Per pianificare un percorso, il servizio \texttt{plan\_route} controlla origine, destinazione e vincoli, richiede l'itinerario all'adattatore del servizio esterno di routing e associa ai tratti le informazioni di accessibilità.
+\item L'adattatore trasmette soltanto i dati necessari al calcolo, escludendo gli identificativi dell'account e i codici di tracking.
+\item Sostituire il servizio di calcolo richiede di sostituire l'adattatore, non le regole del dominio.
+\item Ogni tratto è classificato accessibile, con barriera nota o non verificato, in base ai soli dati validi: un itinerario restituito dal servizio non costituisce prova di accessibilità.
+\item Le alternative senza tratti non verificati precedono le altre, che sono mostrate con un avviso.
+\item Timeout, servizio indisponibile, risposta incompleta e profilo non supportato producono un esito esplicito. Un eventuale percorso di ripiego è indicato come non verificato.
+\end{itemize}
+
+\subsection{4.5 SEGNALAZIONI E MODERAZIONE}\label{segnalazioni-e-moderazione}
+
+\begin{itemize}
+\item Il servizio \texttt{create\_report} controlla sessione e ruolo e valida la richiesta prima degli effetti esterni. Prenotazione, impronta, ripetizioni e recupero seguono i flussi di §3.4.2 e §3.7.4.
+\item Il servizio \texttt{track\_report} tratta il codice come credenziale e restituisce soltanto i campi pubblici previsti.
+\item Il servizio \texttt{moderate\_report} controlla identità, ruolo, esistenza della segnalazione e transizione.
+\item Una segnalazione in attesa diventa Confermata, Rifiutata o Duplicata. Una segnalazione Confermata diventa Risolta.
+\item Se la decisione è ammessa, una transazione salva il nuovo stato, un evento con la motivazione e l'eventuale notifica in coda. L'unione di un duplicato lo collega alla segnalazione di riferimento conservando la cronologia.
+\item Se la decisione non è ammessa, stato, evento e coda restano invariati.
+\item Dopo il salvataggio, un'attività pianificata elabora la coda delle notifiche: un errore di invio non annulla la transizione salvata e comporta soltanto un nuovo tentativo.
+\end{itemize}
+
+Nella moderazione (UC-06), stato ed evento sono salvati nella stessa transazione e le notifiche partono solo dopo il salvataggio.
+
+\subsection{4.6 GEOLOCALIZZAZIONE E NOTIFICHE}\label{geolocalizzazione-e-notifiche}
+
+\begin{itemize}
+\item La ricerca accetta coordinate o testo anche senza geolocalizzazione.
+\item Il calcolo dei percorsi usa il servizio esterno tramite adattatore.
+\item Le notifiche partono dopo il salvataggio, secondo permessi e consensi (§3.6.3).
+\end{itemize}
+% --- FINE CORPO GENERATO ---
+
+\clearpage
+
+\section{GLOSSARIO}\label{glossario}
+
+{\def\LTcaptype{none} % do not increment counter
+\rowcolors{2}{tabellaFondo}{white}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7200}}@{}}
+\toprule\noalign{}
+\rowcolor{tabellaTestata}
+\begin{minipage}[b]{\linewidth}\raggedright
+Termine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definizione
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Adattatore & Componente che collega un caso d'uso al database o a un servizio esterno, con un contratto sostituibile. \\
+Amministratore & Utente autenticato con i permessi per moderare le segnalazioni e consultare la coda di gestione. \\
+API REST & Interfaccia HTTP usata per scambiare dati con l'applicazione, documentata con OpenAPI. \\
+Bootstrap & Libreria CSS usata per l'interfaccia responsive. \\
+Chiave di idempotenza & Identificativo che riconosce i retry della stessa richiesta e impedisce effetti duplicati. È univoco nell'ambito dell'account e il risultato è restituito solo allo stesso account. \\
+Codice di tracking & Credenziale non enumerabile usata per consultare lo stato consentito di una segnalazione (FR-08). \\
+Cookie di sessione & Cookie firmato con cui Flask mantiene l'identità autenticata tra le richieste. \\
+DataSource & Fonte autorizzata dei dati di trasporto o di accessibilità, con le regole di aggiornamento e validità. \\
+Dato sconosciuto & Dato assente, scaduto o non valido che non consente di determinare l'accessibilità (FR-03). \\
+Flask & Framework Python usato per gestire le richieste web, i template e le API. \\
+GDPR & Regolamento generale sulla protezione dei dati, Regolamento (UE) 2016/679. \\
+Generazione attiva & Insieme completo e validato dei dati di una fonte usato dalle letture correnti. \\
+Generazione candidata & Insieme di dati importato e validato in isolamento prima della sua eventuale pubblicazione. \\
+Hosting & Ambiente di esecuzione dell'applicazione: per AEGIS è PythonAnywhere. \\
+Impronta della richiesta & Digest dei campi normalizzati e dei byte dell'eventuale allegato. Rileva il riuso discordante di una chiave. \\
+Leaflet & Libreria JavaScript usata per la mappa interattiva nel browser. \\
+Ospite & Persona senza account che può consultare luoghi, percorsi e segnalazioni e registrarsi. Per inviare una segnalazione deve autenticarsi come Utente registrato. \\
+Outbox di notifica & Tabella \texttt{notification\_outbox} che conserva le notifiche da inviare dopo il commit della moderazione. \\
+Prenotazione della richiesta & Record in \texttt{report\_submission} persistito prima degli effetti esterni per coordinare retry, concorrenza e recupero dell'esito. \\
+PythonAnywhere & Piattaforma di hosting scelta, che esegue l'applicazione Flask tramite WSGI, offre attività pianificate e directory private. \\
+RAD & Documento di Analisi dei Requisiti di AEGIS: definisce i requisiti, gli attori, i casi d'uso e i vincoli a cui risponde questa progettazione. \\
+ReportAttachment & Metadati, percorso privato e stato del controllo di un allegato associato a una segnalazione. \\
+ReportEvent & Evento immutabile che registra una transizione o una decisione su una segnalazione. \\
+ReportSubmission & Prenotazione durevole che associa account, chiave, impronta, stato del tentativo e l'eventuale segnalazione risultante. \\
+Ruolo & Ruolo applicativo assegnato a un account: Utente registrato o Amministratore. \\
+SQLAlchemy & Libreria Python che mappa le classi di dominio sulle tabelle di SQLite e gestisce le query parametrizzate. \\
+SQLite & Database relazionale basato su file, usato per tutti i dati persistenti di AEGIS. \\
+Stato della segnalazione & Fase corrente della segnalazione. Le transizioni ammesse sono in attesa verso Confermata, Rifiutata o Duplicata e Confermata verso Risolta (FR-12). \\
+Task pianificato & Attività eseguita a intervalli regolari dalla piattaforma di hosting, fuori dalle richieste interattive. \\
+Utente registrato & Persona autenticata che usa le funzioni consentite dal proprio account: inviare segnalazioni, gestire preferiti e notifiche, consultare il proprio storico. \\
+Vista testuale & Elenco che presenta le stesse informazioni della mappa in forma di testo (NFR-02). \\
+WCAG 2.1 & Web Content Accessibility Guidelines, linee guida di accessibilità dei contenuti web. Il riferimento del progetto è il livello AA, baseline richiamata dai vincoli del RAD. \\
+WSGI & Interfaccia standard con cui il server di PythonAnywhere avvia e serve l'applicazione Python. \\
+\end{longtable}
+}
+
+\end{document}
