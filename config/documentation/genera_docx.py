@@ -304,6 +304,7 @@ def configura_stili(documento, tema):
     primo.paragraph_format.space_before = Pt(18)
     primo.paragraph_format.space_after = Pt(12)
     primo.paragraph_format.keep_with_next = True
+    primo.paragraph_format.keep_together = True
     primo.paragraph_format.page_break_before = tema["salto_h1"]
     if allineamento is not None:
         primo.paragraph_format.alignment = allineamento
@@ -317,8 +318,9 @@ def configura_stili(documento, tema):
                       colore=tema["colore_titoli"],
                       fonte=tema["font_titoli"])
     secondo.paragraph_format.space_before = Pt(14)
-    secondo.paragraph_format.space_after = Pt(6)
+    secondo.paragraph_format.space_after = Pt(12)
     secondo.paragraph_format.keep_with_next = True
+    secondo.paragraph_format.keep_together = True
     secondo.paragraph_format.page_break_before = tema["salto_h2"]
     if allineamento is not None:
         secondo.paragraph_format.alignment = allineamento
@@ -332,8 +334,9 @@ def configura_stili(documento, tema):
                       colore=tema["colore_titoli"],
                       fonte=tema["font_titoli"])
     terzo.paragraph_format.space_before = Pt(10)
-    terzo.paragraph_format.space_after = Pt(4)
+    terzo.paragraph_format.space_after = Pt(12)
     terzo.paragraph_format.keep_with_next = True
+    terzo.paragraph_format.keep_together = True
     if allineamento is not None:
         terzo.paragraph_format.alignment = allineamento
     if tema["bordo_h3"]:
