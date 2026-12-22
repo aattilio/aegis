@@ -1,0 +1,132 @@
+classDiagram
+  accTitle: Diagramma UML delle classi del dominio di AEGIS
+  accDescr {
+    Classi Entity del dominio con attributi principali, enumerazioni e associazioni.
+    Mostra Place, AccessibilityFeature, Report, ReportEvent, UserAccount, DataSource, TransitLine e TransitStop con le relative molteplicità.
+  }
+  class Place {
+    <<entity>>
+    PlaceId id
+    String name
+    PlaceType type
+    GeoPoint position
+  }
+  class AccessibilityFeature {
+    <<entity>>
+    FeatureType type
+    FeatureState state
+    Instant observedAt
+    Instant validUntil
+  }
+  class FeatureState {
+    <<enumeration>>
+    AVAILABLE
+    NOT_AVAILABLE
+    UNKNOWN
+  }
+  class Report {
+    <<entity>>
+    ReportId id
+    ReportCategory category
+    String description
+    Instant observedAt
+    Instant createdAt
+    ReportStatus status
+    String trackingCode
+    GeoPoint position
+  }
+  class ReportStatus {
+    <<enumeration>>
+    IN_REVIEW
+    CONFIRMED
+    REJECTED
+    DUPLICATE
+    RESOLVED
+  }
+  class ReportAttachment {
+    <<entity>>
+    String storageKey
+    String mimeType
+    ScanResult scanResult
+  }
+  class ScanResult {
+    <<enumeration>>
+    PENDING
+    CLEAN
+    REJECTED
+    UNAVAILABLE
+  }
+  class ReportEvent {
+    <<entity>>
+    ReportEventId id
+    ReportEventType type
+    String motivation
+    Instant occurredAt
+  }
+  class ReportEventType {
+    <<enumeration>>
+    CREATED
+    CONFIRMED
+    REJECTED
+    MARKED_DUPLICATE
+    RESOLVED
+  }
+  class GeoPoint {
+    <<value object>>
+    double latitude
+    double longitude
+  }
+  class UserAccount {
+    <<entity>>
+    UserId id
+    String email
+    Set~Role~ roles
+  }
+  class Role {
+    <<enumeration>>
+    REGISTERED_USER
+    ADMINISTRATOR
+  }
+  class FavoritePlace {
+    <<entity>>
+    Boolean notificationsConsent
+    Instant addedAt
+  }
+  class DataSource {
+    <<entity>>
+    SourceId id
+    String name
+    String version
+    Duration validity
+  }
+  class SourceSync {
+    <<entity>>
+    SyncResult result
+    Instant completedAt
+  }
+  class TransitLine {
+    <<entity>>
+    TransitLineId id
+    String name
+  }
+  class TransitStop {
+    <<entity>>
+    TransitStopId id
+    GeoPoint position
+  }
+
+  Place "1" *-- "0..*" AccessibilityFeature : possiede
+  Place "1" -- "0..*" TransitStop : ospita
+  TransitLine "1..*" -- "2..*" TransitStop : serve
+  Report "1" *-- "1..*" ReportEvent : registra
+  Report "0..*" -- "0..1" Place : riguarda
+  Report "1" *-- "0..1" ReportAttachment : allega
+  Report "0..*" -- "0..1" Report : duplicato di
+  Report "0..*" -- "1" UserAccount : inviata da
+  ReportEvent "0..*" -- "0..1" UserAccount : eseguito da
+  UserAccount "1" *-- "0..*" FavoritePlace : segue
+  FavoritePlace "0..*" -- "1" Place : riferito a
+  AccessibilityFeature "0..*" -- "1" DataSource : proviene da
+  TransitLine "0..*" -- "1" DataSource : importata da
+  TransitStop "0..*" -- "1" DataSource : importata da
+  SourceSync "0..*" -- "1" DataSource : aggiorna

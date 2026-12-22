@@ -7,7 +7,7 @@ PUPPETEER_BIN ?= config/documentation/node_modules/.bin/puppeteer
 MERMAID ?= $(TOOL) $(MERMAID_BIN)
 PUPPETEER ?= $(TOOL) $(PUPPETEER_BIN)
 PUPPETEER_CONFIG ?=
-IMAGE_DIR ?= docs/images
+IMAGE_DIR ?= generated/images
 IMAGE_SIZE ?= 1600
 IMAGE_SCALE ?= 2
 WORD_DIAGRAM_CONFIG ?= config/documentation/mermaid-word.json
@@ -56,6 +56,12 @@ images: check-mermaid
 	@temporary_dir="$$(mktemp -d)"; \
 	trap '$(TOOL) node -e "require(\"node:fs\").rmSync(process.argv[1], {recursive: true, force: true})" "$$temporary_dir"' EXIT; \
 	mkdir -p "$$temporary_dir/rad" "$$temporary_dir/sdd"; \
-	$(MERMAID) --configFile "$(WORD_DIAGRAM_CONFIG)" $(if $(PUPPETEER_CONFIG),--puppeteerConfigFile "$(PUPPETEER_CONFIG)") --input docs/RAD.md --output "$$temporary_dir/rad-rendered.md" --outputFormat png --artefacts "$$temporary_dir/rad" --size "$(IMAGE_SIZE)" --scale "$(IMAGE_SCALE)" --jobs 1 && \
-	$(MERMAID) --configFile "$(WORD_DIAGRAM_CONFIG)" $(if $(PUPPETEER_CONFIG),--puppeteerConfigFile "$(PUPPETEER_CONFIG)") --input docs/SDD.md --output "$$temporary_dir/sdd-rendered.md" --outputFormat png --artefacts "$$temporary_dir/sdd" --size "$(IMAGE_SIZE)" --scale "$(IMAGE_SCALE)" --jobs 1 && \
+	for f in docs/diagrams/rad*.mmd; do \
+	  n=$$(basename "$$f" .mmd); \
+	  $(MERMAID) --configFile "$(WORD_DIAGRAM_CONFIG)" $(if $(PUPPETEER_CONFIG),--puppeteerConfigFile "$(PUPPETEER_CONFIG)") --input "$$f" --output "$$temporary_dir/rad/rad-$${n#rad}.png" --outputFormat png --size "$(IMAGE_SIZE)" --scale "$(IMAGE_SCALE)" || exit 1; \
+	done; \
+	for f in docs/diagrams/sdd*.mmd; do \
+	  n=$$(basename "$$f" .mmd); \
+	  $(MERMAID) --configFile "$(WORD_DIAGRAM_CONFIG)" $(if $(PUPPETEER_CONFIG),--puppeteerConfigFile "$(PUPPETEER_CONFIG)") --input "$$f" --output "$$temporary_dir/sdd/sdd-$${n#sdd}.png" --outputFormat png --size "$(IMAGE_SIZE)" --scale "$(IMAGE_SCALE)" || exit 1; \
+	done; \
 	$(TOOL) node config/documentation/render-word-images.mjs "$$temporary_dir/rad" "$$temporary_dir/sdd" "$(IMAGE_DIR)"

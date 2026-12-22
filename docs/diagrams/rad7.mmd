@@ -1,0 +1,50 @@
+sequenceDiagram
+  accTitle: Diagramma di sequenza per UC-05 Moderare una segnalazione
+  accDescr {
+    L’amministratore autorizzato seleziona una decisione. Il controllo verifica ruolo e transizione, aggiorna stato ed evento in transazione e pianifica la notifica autorizzata.
+  }
+  actor A as Amministratore
+  participant UI as WebInterface
+  participant API as ModerationAPI
+  participant UC as ModerateReportControl
+  participant R as Report
+  participant E as ReportEvent
+  participant N as NotificationChannelAdapter
+  A->>UI: Seleziona decisione e inserisce motivazione
+  UI->>API: Invia comando moderazione
+  API->>API: Verifica sessione e ruolo ADMINISTRATOR
+  alt Utente non autenticato o non autorizzato
+    API-->>UI: 401 Unauthorized / 403 Forbidden
+    UI-->>A: Mostra errore di accesso
+  else Utente autorizzato
+    API->>UC: moderateReport(reportId, decision, motivation, targetReportId, adminId)
+    UC->>R: findById(reportId)
+    alt Report esistente
+      R-->>UC: Stato corrente
+      UC->>UC: Verifica transizione ammessa
+      alt Transizione valida
+        Note over UC,E: Transazione atomica
+        UC->>R: updateStatus(decision)
+        R-->>UC: Stato aggiornato
+        UC->>E: <<create>> appendEvent(reportId, decision, motivation, adminId)
+        E-->>UC: Evento registrato
+        opt Utenti con consenso alle notifiche
+          UC->>N: enqueueStatusUpdate(reportId, decision)
+          N-->>UC: Intenzione registrata
+        end
+        Note over N: Invio asincrono dopo il commit
+        UC-->>API: Conferma moderazione
+        API-->>UI: Esito positivo
+        UI-->>A: Aggiorna coda e mostra conferma
+      else Transizione non ammessa
+        UC-->>API: Operazione rifiutata
+        API-->>UI: Errore di validazione
+        UI-->>A: Mostra messaggio di errore
+      end
+    else Report inesistente
+      R-->>UC: NotFound
+      UC-->>API: Errore report inesistente
+      API-->>UI: 404 Not Found
+      UI-->>A: Mostra messaggio di errore
+    end
+  end

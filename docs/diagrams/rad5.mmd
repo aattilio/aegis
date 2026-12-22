@@ -1,0 +1,45 @@
+sequenceDiagram
+  accTitle: Diagramma di sequenza per UC-03 Inviare una segnalazione
+  accDescr {
+    L’utente autenticato invia una segnalazione. Il sistema verifica sessione, valida dati, controlla l’eventuale allegato, salva segnalazione ed evento iniziale in transazione e restituisce il codice di tracking.
+  }
+  actor U as Utente registrato
+  participant UI as WebInterface
+  participant API as ReportsTrackingAPI
+  participant UC as CreateReportControl
+  participant ST as StorageScanAdapter
+  participant R as Report
+  participant E as ReportEvent
+  U->>UI: Accede e compila il modulo con eventuale foto
+  UI->>API: Invia segnalazione
+  API->>API: Verifica sessione
+  alt Sessione assente o non valida
+    API-->>UI: 401 Unauthorized
+    UI-->>U: Richiede l’accesso
+  else Sessione valida
+    API->>UC: createReport(reportData, attachment, userId)
+    alt Campi obbligatori mancanti
+      UC-->>API: Errore di validazione
+      API-->>UI: 400 Bad Request
+      UI-->>U: Evidenzia i campi da correggere
+    else Campi validi
+      opt Foto allegata
+        UC->>ST: uploadAndScan(attachment)
+        ST-->>UC: Esito scansione (storageKey oppure errore)
+      end
+      alt Allegato non valido
+        UC-->>API: Rifiuta segnalazione
+        API-->>UI: Errore allegato non valido
+        UI-->>U: Mostra messaggio di errore
+      else Allegato assente o valido
+        Note over UC,E: Transazione database per segnalazione ed evento iniziale
+        UC->>R: <<create>> save(reportData, storageKey, userId)
+        R-->>UC: reportId, trackingCode
+        UC->>E: <<create>> appendInitialEvent(reportId)
+        E-->>UC: Evento salvato
+        UC-->>API: trackingCode
+        API-->>UI: Conferma invio e trackingCode
+        UI-->>U: Mostra conferma e codice di tracking
+      end
+    end
+  end

@@ -1,0 +1,45 @@
+usecase-beta
+direction TB
+accTitle: Diagramma UML dei casi d’uso di AEGIS
+accDescr {
+  Attori umani e sistemi esterni interagiscono con i nove casi d’uso di AEGIS.
+  Ospite e Utente registrato specializzano Utente della piattaforma.
+  Solo Ospite è associato a UC-09 Registrarsi.
+  UC-03, UC-05, UC-06 e UC-08 includono l’autenticazione UC-07.
+  La sincronizzazione schedulata è un processo interno automatico.
+}
+actor G("Ospite")
+actor R("Utente registrato")
+actor U("Utente della piattaforma")
+actor A("Amministratore")
+actor RP("Provider di routing") <<sistema esterno>>
+actor DS("Fonte dati autorizzata") <<sistema esterno>>
+systemBoundary aegis["AEGIS"]
+  UC01("UC-01 Pianificare un viaggio")
+  UC02("UC-02 Consultare un luogo")
+  UC03("UC-03 Inviare una segnalazione")
+  UC04("UC-04 Seguire una segnalazione")
+  UC05("UC-05 Moderare una segnalazione")
+  UC06("UC-06 Aggiornare una fonte")
+  UC07("UC-07 Autenticarsi")
+  UC08("UC-08 Gestire preferiti e storico")
+  UC09("UC-09 Registrarsi")
+end
+G --|> U
+R --|> U
+U --> UC01
+U --> UC02
+R --> UC03
+U --> UC04
+G --> UC09
+R --> UC07
+R --> UC08
+A --> UC05
+A --> UC06
+A --> UC07
+RP --> UC01
+DS --> UC06
+UC05 ..> : include UC07
+UC06 ..> : include UC07
+UC03 ..> : include UC07
+UC08 ..> : include UC07

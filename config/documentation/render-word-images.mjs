@@ -100,7 +100,7 @@ try {
       await page.setViewport({ ...pageSize, deviceScaleFactor: 1 });
       await page.setContent(html, { waitUntil: 'load' });
       await page.waitForFunction(() => document.images.length === 1 && document.images[0].complete && document.images[0].naturalWidth > 0);
-      const rendered = await page.screenshot({ type: 'png' });
+      const rendered = Buffer.from(await page.screenshot({ type: 'png' }));
       const outName = `${tag}${index + 1}.png`;
       await writeFile(join(outputDirectory, outName), addPrintResolution(rendered));
       await page.close();
