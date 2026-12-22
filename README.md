@@ -4,21 +4,23 @@ Documentazione di progetto per una piattaforma di mobilità urbana accessibile.
 
 ## Stato
 
-Il repository contiene i sorgenti LaTeX di RAD e SDD e gli strumenti per generare immagini Mermaid e compilare i PDF. L’applicazione AEGIS non è implementata e non dispone di build o test applicativi. Requisiti e architettura descrivono il sistema proposto. Le decisioni ancora da confermare sono indicate nei documenti.
+Il repository contiene RAD, SDD e strumenti per generare immagini Mermaid e sorgenti LaTeX. L’applicazione AEGIS non è implementata e non dispone di build o test applicativi. Requisiti e architettura descrivono il sistema proposto. Le decisioni ancora da confermare sono indicate nei documenti.
 
 ## Documenti
 
 | Percorso | Contenuto |
 |---|---|
-| `docs/latex/RAD.tex` | Sorgente LaTeX del documento di Analisi dei Requisiti: attori, casi d'uso, requisiti e criteri di accettazione. |
-| `docs/latex/SDD.tex` | Sorgente LaTeX del documento di Progettazione del Sistema: componenti, dati, flussi di controllo e verifiche. |
+| `output/docx/RAD.docx` | Analisi dei requisiti: attori, casi d'uso, requisiti e criteri di accettazione. |
+| `output/docx/SDD.docx` | Architettura proposta: componenti, dati, flussi di controllo e verifiche. |
+| `config/documentation/genera_docx.py` | Generatore dei documenti Word con stile e tema Parthenope. |
+| `config/documentation/contenuto_rad.py`, `contenuto_sdd.py` | Contenuto dei due documenti come blocchi modificabili. |
 | `docs/diagrams/` | Sorgenti Mermaid dei diagrammi inclusi nei documenti. |
 | `docs/images/` | Immagini dei diagrammi generate dai sorgenti Mermaid. |
-| `docs/latex/figure/` | Grafiche di copertina dei documenti. |
+| `docs/latex/` | Sorgenti LaTeX di riferimento e grafiche della copertina. |
 | `docs/template/` | Template documentali di riferimento. |
-| `config/documentation/` | Configurazione e strumenti per i diagrammi. |
+| `config/documentation/` | Configurazione e strumenti per i diagrammi e i documenti. |
 
-I documenti LaTeX si compilano da sorgente: dopo ogni modifica ai diagrammi o alle immagini, rigenerare gli artefatti con `make images` e controllarli. Il repository non esegue controlli automatici di conformità dei documenti.
+RAD e SDD sono documenti Word generati da sorgenti Python: dopo ogni modifica al contenuto, rigenerare con `make docx` e controllare gli artefatti prodotti. Il repository non esegue controlli automatici di conformità dei documenti.
 
 ## Generazione delle immagini e compilazione dei PDF
 
@@ -43,6 +45,18 @@ make pdf
 I PDF risultanti sono salvati in `output/pdf/`.
 
 Prima di condividere la relazione, esaminare le immagini e le pagine generate.
+
+## Generazione dei documenti Word
+
+RAD e SDD sono scritti nativamente in DOCX con python-docx: il contenuto è definito nei moduli `config/documentation/contenuto_rad.py` e `config/documentation/contenuto_sdd.py` e il generatore `config/documentation/genera_docx.py` applica stili Word reali (Heading, Normal, Caption) e tabelle normali. Entrambi i documenti usano il tema dell'Università Parthenope: font Palatino Linotype, titoli blu, righe e bordi ciano, copertina con logo e blocchi candidati/docente, tabelle con intestazione azzurra e righe alternate. I documenti restano modificabili in Word senza perdere l'impianto.
+
+Per rigenerare entrambi i documenti in `output/docx/`:
+
+```sh
+make docx
+```
+
+Prima di condividere i documenti, esaminare le pagine generate.
 
 ## Struttura del repository
 
