@@ -14,14 +14,15 @@ WORD_DIAGRAM_CONFIG ?= config/documentation/mermaid-word.json
 TECTONIC ?= $(MISE) x http:tectonic@0.17.0 -- tectonic
 
 .DEFAULT_GOAL := help
-.PHONY: help install-tools install-image-tools check-node check-mermaid images pdf
+.PHONY: help install-tools install-image-tools check-node check-mermaid images pdf docx
 
 help:
 	@printf '%s\n' \
 	  'make install-tools       Install the pinned toolchain from mise.toml' \
 	  'make install-image-tools Install Mermaid CLI and Chromium headless' \
 	  'make images              Generate RAD and SDD diagram images in $(IMAGE_DIR)' \
-	  'make pdf                 Compile docs/latex RAD and SDD with Tectonic into output/pdf'
+	  'make pdf                 Compile docs/latex RAD and SDD with Tectonic into output/pdf' \
+	  'make docx                Generate the native Word documents in output/docx'
 
 install-tools:
 	$(MISE) install
@@ -72,3 +73,6 @@ pdf:
 	@mkdir -p output/pdf
 	cd docs/latex && $(TECTONIC) --outdir ../../output/pdf RAD.tex
 	cd docs/latex && $(TECTONIC) --outdir ../../output/pdf SDD.tex
+
+docx: install-tools
+	$(TOOL) uv run --with python-docx python3 config/documentation/genera_docx.py

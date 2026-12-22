@@ -19,7 +19,7 @@ Prima di creare o aggiornare una pull request, leggi `.github/pull_request_templ
 
 ### Stato e ambito
 
-Il repository contiene la documentazione RAD/SDD e gli strumenti per generare immagini dei diagrammi. Non genera DOCX. L'applicazione non è ancora implementata e non dispone di build o test applicativi. Gli script di validazione, i test documentali e i workflow CI sono stati rimossi. Il repository è pubblico ma non dichiara una licenza. Finché OPEN-10 non è risolta, non inviare contributi esterni che richiedono diritti di riuso o ridistribuzione.
+Il repository contiene i sorgenti LaTeX e i documenti Word RAD/SDD e gli strumenti per generare immagini dei diagrammi e documenti DOCX. L'applicazione non è ancora implementata e non dispone di build o test applicativi. Gli script di validazione, i test documentali e i workflow CI sono stati rimossi. Il repository è pubblico ma non dichiara una licenza. Finché OPEN-10 non è risolta, non inviare contributi esterni che richiedono diritti di riuso o ridistribuzione.
 
 ### Flusso di lavoro
 
@@ -48,6 +48,8 @@ make images
 ```
 
 Le immagini vengono salvate in `docs/images/` e versionate insieme ai documenti. Il target genera solo immagini e non esegue controlli automatici. Esaminare manualmente le immagini prima di condividerle. I controlli della build e i test applicativi non esistono finché ENG-03 non introduce una build.
+
+I documenti Word RAD e SDD si rigenerano dai moduli di contenuto in `config/documentation/` con `make docx` e vengono salvati in `output/docx/`. Esaminare manualmente le pagine generate prima di condividerle.
 
 ### Criteri di revisione
 
