@@ -1,0 +1,27 @@
+sequenceDiagram
+  accTitle: Diagramma di sequenza per UC-04 Seguire una segnalazione
+  accDescr {
+    L’utente inserisce un codice di tracking. Il controllo verifica il codice e restituisce solo lo stato pubblico consentito o un messaggio generico di codice non valido.
+  }
+  actor U as Ospite / Utente registrato
+  participant UI as WebInterface
+  participant API as ReportsTrackingAPI
+  participant UC as TrackReportControl
+  participant R as Report
+  U->>UI: Inserisce codice di tracking
+  UI->>API: Richiede stato (trackingCode)
+  API->>UC: trackByCode(trackingCode)
+  UC->>R: findByTrackingCode(trackingCode)
+  alt Codice valido
+    R-->>UC: Report trovato
+    UC->>R: getPublicSummary()
+    R-->>UC: Stato e note pubbliche (senza dati personali)
+    UC-->>API: Riepilogo stato
+    API-->>UI: 200 OK
+    UI-->>U: Mostra stato aggiornato della segnalazione
+  else Codice non valido o inesistente
+    R-->>UC: NotFound
+    UC-->>API: Codice non riconosciuto
+    API-->>UI: Risposta generica
+    UI-->>U: Mostra messaggio codice non valido
+  end

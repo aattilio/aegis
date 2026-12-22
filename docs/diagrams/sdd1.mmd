@@ -1,0 +1,81 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: Arial, sans-serif
+  fontSize: 16
+  themeVariables:
+    fontSize: 16px
+    background: '#ffffff'
+    primaryColor: '#F1F7FA'
+    primaryTextColor: '#202830'
+    primaryBorderColor: '#1D3053'
+    secondaryColor: '#DBEEF5'
+    tertiaryColor: '#ffffff'
+    lineColor: '#315C7D'
+    edgeLabelBackground: '#ffffff'
+    mainBkg: '#ffffff'
+    nodeBorder: '#1D3053'
+  flowchart:
+    curve: stepAfter
+    padding: 12
+    nodeSpacing: 36
+    rankSpacing: 64
+  themeCSS: |
+    .label-container, .node rect, .node path.outer-path, .edge-thickness-normal {
+      stroke-width: 1px;
+      filter: none;
+    }
+---
+flowchart LR
+  accTitle: Diagramma dei moduli e delle dipendenze architetturali
+  accDescr: Decomposizione in sottosistemi di AEGIS: il layer Web espone pagine e API REST ai moduli di dominio, che si appoggiano a SQLite e al layer Integrations per allegati privati e servizi esterni.
+
+  Client["«actor»<br/>Browser"]
+
+  subgraph WebLayer["Interfaccia"]
+    Web["«subsystem»<br/>Web (Flask & API REST)"]
+  end
+
+  subgraph DomainLayer["Moduli di dominio"]
+    Places["«subsystem»<br/>Places"]
+    Accessibility["«subsystem»<br/>Accessibility"]
+    Routing["«subsystem»<br/>Routing"]
+    Reports["«subsystem»<br/>Reports"]
+    Moderation["«subsystem»<br/>Moderation"]
+    Identity["«subsystem»<br/>Identity"]
+  end
+
+  subgraph InfraLayer["Integrazioni e attività"]
+    Jobs["«subsystem»<br/>Attività pianificate"]
+    Integrations["«subsystem»<br/>Integrations (Adattatori)"]
+  end
+
+  subgraph StorageLayer["Persistenza ed esterni"]
+    DB[("SQLite")]
+    Storage[("Directory privata allegati")]
+    Sources["Servizi esterni<br/>(routing, notifiche)"]
+  end
+
+  Client -->|HTTPS| Web
+  Web -.-> Places
+  Web -.-> Accessibility
+  Web -.-> Routing
+  Web -.-> Reports
+  Web -.-> Moderation
+  Web -.-> Identity
+
+  Routing -.-> Accessibility
+  Routing -.-> Integrations
+  Reports -.-> Integrations
+
+  Places -.-> DB
+  Accessibility -.-> DB
+  Reports -.-> DB
+  Moderation -.-> DB
+  Identity -.-> DB
+
+  Jobs -.-> DB
+  Jobs -.-> Integrations
+  Integrations -.-> Storage
+  Integrations -.-> Sources

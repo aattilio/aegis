@@ -1,0 +1,25 @@
+sequenceDiagram
+  accTitle: Diagramma di sequenza per UC-07 Autenticarsi
+  accDescr {
+    L’utente inserisce le credenziali. Il controllo verifica l’identità e avvia la sessione con i ruoli oppure restituisce un errore generico.
+  }
+  actor U as Utente registrato / Amministratore
+  participant UI as WebInterface
+  participant API as AccountAPI
+  participant UC as AuthenticateUserControl
+  participant UA as UserAccount
+  U->>UI: Inserisce le credenziali
+  UI->>API: Richiede l'accesso
+  API->>UC: authenticate(credentials)
+  UC->>UA: verifyCredentials(credentials)
+  alt Credenziali valide
+    UA-->>UC: Utente e ruoli
+    UC-->>API: Sessione e ruoli
+    API-->>UI: 200 OK
+    UI-->>U: Accesso effettuato
+  else Credenziali errate
+    UA-->>UC: Verifica fallita
+    UC-->>API: Accesso negato
+    API-->>UI: 401 Unauthorized
+    UI-->>U: Messaggio generico di credenziali non valide
+  end

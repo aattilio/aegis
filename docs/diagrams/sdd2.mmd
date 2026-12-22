@@ -1,0 +1,52 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: Arial, sans-serif
+  fontSize: 16
+  themeVariables:
+    fontSize: 16px
+    background: '#ffffff'
+    primaryColor: '#F1F7FA'
+    primaryTextColor: '#202830'
+    primaryBorderColor: '#1D3053'
+    secondaryColor: '#DBEEF5'
+    tertiaryColor: '#ffffff'
+    lineColor: '#315C7D'
+    edgeLabelBackground: '#ffffff'
+    mainBkg: '#ffffff'
+    nodeBorder: '#1D3053'
+  flowchart:
+    curve: stepAfter
+    padding: 12
+    nodeSpacing: 40
+    rankSpacing: 68
+  themeCSS: |
+    .label-container, .node rect, .node path.outer-path, .edge-thickness-normal {
+      stroke-width: 1px;
+      filter: none;
+    }
+---
+flowchart LR
+  accTitle: Diagramma di deployment UML di AEGIS
+  accDescr: Il client browser comunica via HTTPS con PythonAnywhere, che ospita l'applicazione Flask WSGI, le attività pianificate, il database SQLite e la directory privata degli allegati, e si collega via HTTPS ai servizi esterni.
+
+  Client["Dispositivo client<br/>Browser"]
+
+  subgraph Host["PythonAnywhere"]
+    direction TB
+    App["Server WSGI<br/>Applicazione Flask"]
+    Tasks["Scheduler<br/>Attività pianificate"]
+    DB["Database SQLite"]
+    Files["Directory privata allegati"]
+  end
+
+  External["Servizi esterni<br/>(routing, notifiche)"]
+
+  Client -->|HTTPS| App
+  App -->|SQLAlchemy / SQL| DB
+  App -->|I/O locale| Files
+  App -->|HTTPS| External
+  Tasks -->|SQLAlchemy / SQL| DB
+  Tasks -->|I/O locale| Files
+  Tasks -->|HTTPS| External

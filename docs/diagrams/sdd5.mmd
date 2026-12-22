@@ -1,0 +1,29 @@
+sequenceDiagram
+  accTitle: UC-06: Moderazione di una segnalazione
+  accDescr: Sequenza di moderazione: verifica ruolo amministratore, validazione transizione, salvataggio atomico di stato, evento e outbox su SQLite, e invio asincrono della notifica.
+  actor A as Amministratore
+  participant API as Web / API
+  participant M as Moderation
+  participant DB as SQLite
+  participant W as Attività pianificata
+  participant N as Canale notifiche
+
+  A->>API: inviaDecisione(reportId, nuovoStato, motivazione)
+  API->>M: verificaSessioneERuolo()
+  alt Accesso non autorizzato
+    M-->>A: 401 / 403
+  else Amministratore autorizzato
+    M->>DB: verificaTransizione(reportId, nuovoStato)
+    alt Transizione ammessa
+      M->>DB: salvaStatoEventoEOutbox()
+      DB-->>M: commitOk
+      M-->>A: 200 (decisione registrata)
+    else Transizione non ammessa
+      DB-->>M: statoInvariato
+      M-->>A: 409 / 422 (transizione non valida)
+    end
+  end
+  opt Elaborazione asincrona post-commit
+    W->>DB: leggiNotificationOutbox()
+    W->>N: inviaNotifica(seConsensoAttivo)
+  end

@@ -1,50 +1,36 @@
 # AEGIS
 
-Monorepo per la piattaforma di mobilità urbana accessibile.
+Documentazione per una piattaforma di mobilità urbana accessibile. L'applicazione non è implementata e non dispone di build o test applicativi.
 
-## Stato del repository
-
-Il repository contiene la documentazione e gli strumenti per esportare RAD e SDD in DOCX. Il prodotto applicativo non è ancora implementato: `src/` non contiene moduli e non è presente una build applicativa. Requisiti e architettura descrivono il sistema proposto e restano da convalidare.
-
-## Struttura
+## Documenti e sorgenti
 
 | Percorso | Contenuto |
 |---|---|
-| `docs/` | [RAD](docs/RAD.md), [SDD](docs/SDD.md) e [template](docs/template/). |
-| `config/` | Configurazione condivisa della toolchain documentale e dei dati del progetto. |
-| `config/data/` | Directory per i dati del progetto. Attualmente vuota. |
-| `src/` | Codice applicativo. |
-| `.agents/skills/` | Skill Codex specifiche del progetto. |
-| `.github/` | Dependabot e collegamento issue alla segnalazione privata delle vulnerabilità. |
+| `docs/RAD.md` | Analisi dei requisiti, attori, casi d'uso e criteri di accettazione. |
+| `docs/diagrams/` | Sorgenti Mermaid per i diagrammi RAD e SDD. |
+| `generated/images/` | Immagini dei diagrammi generate dai sorgenti Mermaid. |
+| `docs/assets/` | Asset grafici dei documenti. |
+| `script/genera_immagini.ps1` | Generazione immagini Mermaid su Windows. |
+| `docs/template/` | Template documentali di riferimento. |
+| `config/documentation/` | Toolchain e configurazione Mermaid. |
 
-La documentazione e i relativi template risiedono in `docs/`. Il DOCX sorgente è il riferimento di stile e struttura. I DOCX esportati non sono versionati. Non sono configurati script di test o validazione documentale e non sono presenti workflow CI. La generazione locale degli export è disponibile con `make docs`.
+## Immagini dei diagrammi
+
+Le versioni degli strumenti sono dichiarate in `mise.toml`. Su Linux o macOS installare `mise` e predisporre Mermaid CLI e Chromium headless:
+
+```sh
+make install-image-tools
+make images
+```
+
+Su Windows eseguire lo script PowerShell dalla radice del repository:
+
+```powershell
+.\script\genera_immagini.ps1
+```
+
+Le immagini vengono salvate in `generated/images/`, esclusa da Git. I sorgenti Mermaid restano in `docs/diagrams/`. Esaminare manualmente le immagini generate. Questi comandi non eseguono test applicativi.
 
 ## Segnalazioni
 
-Per bug e richieste, consultare le [issue aperte](https://github.com/kairosci/aegis/issues). Per le vulnerabilità usare il report privato GitHub. Prima di condividere log o esempi, rimuovere credenziali, token, dati personali e codici di tracking.
-
-## Prerequisiti documentali
-
-Per generare i DOCX servono anche Node.js `24.22.3` e Pandoc `3.14`, riportati in `config/tool-versions.env`. Installare queste versioni e renderle disponibili nel `PATH` prima di installare gli strumenti Mermaid. `make install-doc-tools` installa le dipendenze Node bloccate dal lockfile e Chromium headless. Non installa Node.js né Pandoc.
-
-## Esportazione DOCX
-
-Con i prerequisiti installati, predisporre Mermaid CLI e Chromium headless:
-
-```sh
-make install-doc-tools
-```
-
-Generare localmente gli export RAD e SDD con:
-
-```sh
-make docs
-```
-
-I file vengono salvati in `build/docs/`. Il comando non esegue test o validazioni automatiche.
-
-Mermaid CLI converte i diagrammi in immagini e Pandoc incorpora immagini e testo nei DOCX. Rivedere manualmente gli export generati prima di condividerli.
-
-`make docs` verifica che Node.js e Pandoc corrispondano alle versioni configurate e Mermaid CLI alla versione dichiarata nel lockfile. Dependabot controlla settimanalmente gli aggiornamenti delle dipendenze Node.
-
-L'esportazione usa `docs/template/template.docx` come riferimento di stile. Pandoc converte Markdown in DOCX. MarkItDown svolge la direzione opposta, da documenti sorgente a Markdown.
+Per bug e richieste consultare le [issue aperte](https://github.com/kairosci/aegis/issues). Per le vulnerabilità usare il report privato GitHub. Prima di condividere log o esempi, rimuovere credenziali, token, dati personali e codici di tracking.

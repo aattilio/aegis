@@ -1,0 +1,55 @@
+sequenceDiagram
+  accTitle: UC-04: Invio di una segnalazione
+  accDescr: Sequenza di invio segnalazione con verifica di sessione e ruolo, prenotazione idempotente, gestione allegato in area privata, commit transazionale e riconciliazione asincrona.
+  actor U as Utente registrato
+  participant API as Web / API
+  participant S as Reports
+  participant DB as SQLite
+  participant FS as Directory privata
+  participant AV as Controllo allegati
+  participant W as Attività pianificata
+
+  U->>API: inviaSegnalazione(dati, chiave, allegato?)
+  API->>S: verificaSessioneERuolo()
+  alt Sessione assente o ruolo non autorizzato
+    S-->>U: 401 / 403
+  else Utente autorizzato
+    S->>DB: prenotaRichiesta(accountId, chiave, impronta)
+    alt Chiave e impronta già completate
+      DB-->>S: esitoSalvato
+      S-->>U: 200 (esito precedente)
+    else Richiesta già in corso
+      DB-->>S: statoInCorso
+      S-->>U: 409 / 202 (elaborazione in corso)
+    else Chiave riusata con impronta diversa
+      DB-->>S: conflittoImpronta
+      S-->>U: 409 (conflitto)
+    else Nuova prenotazione
+      opt Allegato presente
+        S->>DB: registraIntento(report_attachment)
+        S->>FS: scriviFilePrivato(bytes)
+        S->>AV: verificaEstensioneTipoFirma(file)
+        alt Allegato valido
+          AV-->>S: esitoValido
+          S->>DB: aggiornaStatoAllegato(valido)
+        else Allegato non valido
+          AV-->>S: esitoNegativo
+          S-->>U: 400 (allegato rifiutato)
+        end
+      end
+      opt Allegato assente o valido
+        S->>DB: salvaReportEventoECompletamento()
+        alt Commit riuscito
+          DB-->>S: commitOk(trackingCode)
+          S-->>U: 201 (trackingCode)
+        else Commit fallito
+          DB-->>S: rollback
+          S-->>U: 500 (ripetibile con stessa chiave)
+        end
+      end
+    end
+  end
+  opt Riconciliazione asincrona (post-richiesta)
+    W->>DB: cercaIntentiPendenti()
+    W->>FS: recuperaORimuoviFileOrfani()
+  end

@@ -1,0 +1,52 @@
+classDiagram
+  accTitle: Modello dei dati essenziali
+  accDescr: Diagramma delle classi di dominio con attributi tipizzati, associazioni e molteplicità UML tra account, luoghi, caratteristiche di accessibilità, fonti dati, segnalazioni, prenotazioni, eventi e allegati.
+  class UserAccount {
+    +id: UserId
+    +role: Role
+  }
+  class Place {
+    +id: PlaceId
+    +name: String
+    +position: GeoPoint
+  }
+  class AccessibilityFeature {
+    +type: FeatureType
+    +state: FeatureState
+    +observedAt: Instant
+    +validUntil: Instant
+  }
+  class DataSource {
+    +id: SourceId
+    +name: String
+  }
+  class Report {
+    +id: ReportId
+    +status: ReportStatus
+    +observedAt: Instant
+  }
+  class ReportSubmission {
+    +key: SubmissionKey
+    +fingerprint: Fingerprint
+    +state: SubmissionState
+    +createdAt: Instant
+  }
+  class ReportEvent {
+    +id: ReportEventId
+    +status: ReportStatus
+    +occurredAt: Instant
+  }
+  class ReportAttachment {
+    +id: AttachmentId
+    +scanState: ScanState
+  }
+  UserAccount "1" --> "0..*" Report : invia
+  UserAccount "1" --> "0..*" ReportSubmission : prenota
+  ReportSubmission "1" --> "0..1" Report : completa
+  ReportSubmission "1" --> "0..1" ReportAttachment : conserva intento
+  Report "0..*" --> "0..1" Place : localizza
+  Place "1" *-- "0..*" AccessibilityFeature : descrive
+  AccessibilityFeature "0..*" --> "1" DataSource : provenienza
+  Report "1" *-- "1..*" ReportEvent : registra
+  Report "0..1" --> "0..1" ReportAttachment : allega
+  Report "0..*" --> "0..1" Report : duplicato di

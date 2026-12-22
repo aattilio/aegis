@@ -1,0 +1,25 @@
+sequenceDiagram
+  accTitle: Diagramma di sequenza per UC-09 Registrarsi
+  accDescr {
+    L’ospite richiede la registrazione. Il controllo valida i dati, crea l’account se l’email è disponibile e restituisce conferma o errore di validazione.
+  }
+  actor G as Ospite
+  participant UI as WebInterface
+  participant API as AccountAPI
+  participant UC as AuthenticateUserControl
+  participant UA as UserAccount
+  G->>UI: Inserisce i dati di registrazione
+  UI->>API: Richiede la registrazione
+  API->>UC: register(data)
+  UC->>UA: createAccount(data)
+  alt Dati validi ed email libera
+    UA-->>UC: Account creato
+    UC-->>API: Esito positivo
+    API-->>UI: 201 Created
+    UI-->>G: Conferma la registrazione
+  else Dati non validi o email già in uso
+    UA-->>UC: Errore di validazione
+    UC-->>API: Registrazione rifiutata
+    API-->>UI: 400 Bad Request
+    UI-->>G: Evidenzia i campi da correggere
+  end
