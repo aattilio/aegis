@@ -1,11 +1,25 @@
 ---
 name: aegis-antislop
-description: Keep AEGIS documentation concise, evidence-based, traceable, and free of invented claims.
+description: Rivedere RAD, SDD e altri testi di AEGIS con un registro universitario naturale, preservando evidenze, tracciabilità e significato tecnico.
 ---
 
 # AEGIS anti-slop writing
 
 Use this skill whenever creating, reviewing, or revising AEGIS documentation, diagrams, examples, or exports.
+
+## Registro di una relazione universitaria
+
+- Scrivi in italiano accademico chiaro, come un gruppo di studenti di Ingegneria del Software che presenta analisi e scelte al docente. Usa la prima persona plurale per motivare scelte o descrivere attività del gruppo documentate. Per requisiti e flussi usa come soggetto la persona, il ruolo o il componente che compie l’azione.
+- Collega scelta e motivo. Quando il documento riporta entrambe le cose, spiega quale problema risolve la scelta e come sarà verificata. Per esempio, «Prima del pilota controlleremo quali fermate sono coperte dai feed autorizzati» precisa attività e momento della verifica.
+- Conserva i termini tecnici quando distinguono due comportamenti. Alla prima occorrenza chiarisci la funzione di un termine poco familiare nel punto in cui serve al lettore. Privilegia verbi concreti, paragrafi con un tema e collegamenti espliciti tra le idee.
+- Tieni distinti il lavoro svolto, ciò che proponiamo e ciò che resta da decidere. Per esempio, «Nella prova prevista useremo quattro compiti» mantiene il valore di piano. Una revisione stilistica preserva gli identificatori, le soglie, gli attori, le regole e i risultati attestati.
+- Quando esistono versioni Markdown e LaTeX, riporta le revisioni in entrambe, rispettando le differenze di struttura già previste per l’impaginazione. In LaTeX mantieni le interruzioni tra capitoli, le intestazioni intere e i riferimenti alle figure. Usa le tabelle per requisiti, confronti, criteri o dati consultabili per riga. Organizza il resto in prosa o elenchi quando aiutano a seguire il ragionamento.
+
+## Prosa breve e diagrammi
+
+- Scrivi paragrafi brevi, con un soggetto e un’azione riconoscibili. Usa i titoli esistenti per orientare il lettore. Nelle spiegazioni e nei casi d’uso preferisci la prosa agli elenchi.
+- Dopo il titolo o accanto a una figura basta una frase che dica cosa guardare. Aggiungi una seconda frase solo per precisare un vincolo, un’eccezione o una decisione che la figura non mostra. Evita di ripercorrere i passaggi già disegnati.
+- Scrivi una definizione una volta, nel glossario. Per le regole ripetute usa un rimando alla sezione o all’identificativo che le stabilisce. Mantieni le tabelle quando servono a consultare o confrontare dati, requisiti e criteri.
 
 ## Writing rules
 
@@ -20,7 +34,7 @@ Use this skill whenever creating, reviewing, or revising AEGIS documentation, di
 - Define domain and architecture terms in the document glossary when they affect behavior, data contracts, or failure handling.
 - Keep one authoritative source for each decision. Link to it when summarizing elsewhere.
 - Preserve supplied hierarchy, numbering, and source quotations. Do not rewrite user-owned material without authorization.
-- Keep Markdown and human-readable text in DOCX deliverables and reference templates free of semicolons. Write the project name exactly as `AEGIS`.
+- Keep user-facing prose in Markdown, LaTeX, DOCX and templates free of semicolons. Write the project name exactly as `AEGIS`.
 
 ## Requirements and diagrams
 
@@ -42,7 +56,7 @@ Use this skill whenever creating, reviewing, or revising AEGIS documentation, di
 2. Check the status and source of each material claim. Correct, qualify, or remove unsupported claims.
 3. Check repetition, vague wording, inconsistent terms, missing actors, failure paths, transaction boundaries, recovery behavior, and test evidence.
 4. Edit the source documents and diagrams while preserving structure and user-owned material.
-5. Run `make docs` when RAD, SDD, diagrams, or document tools change.
+5. Use the repository’s current image workflow (`make images`) for diagram checks. When editing an existing LaTeX source, compile it in place with the available project compiler and verify the resulting pagination.
 6. Review the diff and rendered exports manually. Confirm use-case coverage, alt descriptions, metadata, and embedded images.
 
 Do not use a phrase blacklist or word count as a substitute for editorial judgment. Keep precise domain terms. Remove wording when it is unsupported, redundant, vague, promotional, or misleading.

@@ -1,37 +1,22 @@
 sequenceDiagram
-  accTitle: Diagramma di sequenza per UC-08 Gestire preferiti e storico
-  accDescr {
-    L’utente autenticato consulta preferiti e storico delle proprie segnalazioni. Può aggiornare preferiti e consensi, con verifica della sessione e gestione degli errori di salvataggio.
-  }
+  accTitle: Interazione prevista per UC-07
+  accDescr: L’utente registrato si autentica, salva un luogo tra i preferiti e riceve le notifiche attivate quando cambiano le condizioni dei luoghi preferiti o lo stato delle proprie segnalazioni. Credenziali errate negano l’accesso senza indicare il campo non corretto.
   actor U as Utente registrato
-  participant UI as WebInterface
-  participant API as AccountAPI
-  participant UC as ManageProfileControl
-  participant FP as FavoritePlace
-  participant R as Report
-  U->>UI: Apre l'area personale
-  UI->>API: Richiede preferiti e storico
-  API->>API: Verifica sessione
-  alt Sessione non valida
-    API-->>UI: 401 Unauthorized
-    UI-->>U: Richiede nuova autenticazione
-  else Sessione valida
-    API->>UC: getProfile(userId)
-    UC->>FP: findByUser(userId)
-    FP-->>UC: Luoghi preferiti e consensi
-    UC->>R: findByAuthor(userId)
-    R-->>UC: Segnalazioni proprie con stato
-    UC-->>API: Dati area personale
-    API-->>UI: 200 OK
-    UI-->>U: Mostra preferiti, consensi e storico
-    opt L'utente modifica preferiti o consensi
-      U->>UI: Aggiunge o rimuove un preferito, aggiorna il consenso
-      UI->>API: Richiede modifica
-      API->>UC: updateFavorites(userId, changes)
-      UC->>FP: save(changes)
-      FP-->>UC: Modifica salvata
-      UC-->>API: Conferma
-      API-->>UI: Esito positivo
-      UI-->>U: Mostra la vista aggiornata
-    end
+  participant UI as Interfaccia
+  participant SYS as AEGIS
+  participant DB as Database
+  U->>UI: Inserisce le credenziali
+  UI->>SYS: Richiede l’autenticazione
+  SYS->>DB: Verifica le credenziali
+  alt Credenziali valide
+    SYS-->>U: Apre la sessione secondo il ruolo
+    U->>UI: Salva un luogo tra i preferiti
+    UI->>SYS: Associa il preferito all’account
+    SYS->>DB: Registra il preferito
+  else Credenziali errate
+    SYS-->>U: Nega l’accesso senza indicare il campo non corretto
+  end
+  opt Notifiche attivate
+    SYS->>SYS: Rileva un cambio di condizioni del luogo o di stato della segnalazione
+    SYS-->>U: Invia la notifica
   end

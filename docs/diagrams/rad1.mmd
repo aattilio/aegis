@@ -1,45 +1,71 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: Arial, sans-serif
+  fontSize: 18
+  themeVariables:
+    fontSize: 18px
+    background: '#ffffff'
+    primaryColor: '#F1F7FA'
+    primaryTextColor: '#202830'
+    primaryBorderColor: '#1D3053'
+    secondaryColor: '#DBEEF5'
+    tertiaryColor: '#ffffff'
+    lineColor: '#315C7D'
+    edgeLabelBackground: '#ffffff'
+    actorBkg: '#DBEEF5'
+    actorBorder: '#1D3053'
+    actorTextColor: '#202830'
+    usecaseBkg: '#ffffff'
+    usecaseBorder: '#1D3053'
+    usecaseBoundaryBkg: '#ffffff'
+    usecaseBoundaryBorder: '#315C7D'
+  usecase:
+    actorFontSize: 18
+    usecaseFontSize: 18
+    rightAngles: false
+    wrappingWidth: 180
+    nodeSpacing: 42
+    rankSpacing: 76
+  themeCSS: |
+    .label-container, .node rect, .node path.outer-path, .edge-thickness-normal {
+      stroke-width: 1px;
+      filter: none;
+    }
+---
 usecase-beta
 direction TB
 accTitle: Diagramma UML dei casi d’uso di AEGIS
 accDescr {
-  Attori umani e sistemi esterni interagiscono con i nove casi d’uso di AEGIS.
-  Ospite e Utente registrato specializzano Utente della piattaforma.
-  Solo Ospite è associato a UC-09 Registrarsi.
-  UC-03, UC-05, UC-06 e UC-08 includono l’autenticazione UC-07.
-  La sincronizzazione schedulata è un processo interno automatico.
+  Ospite, Utente registrato e Amministratore interagiscono con i sette casi d’uso di AEGIS.
+  La consultazione e il tracking sono pubblici.
+  Invio, funzioni personali e operazioni amministrative richiedono registrazione e autenticazione.
+  Il servizio di routing esterno e OpenStreetMap supportano i casi d’uso del sistema.
 }
 actor G("Ospite")
 actor R("Utente registrato")
-actor U("Utente della piattaforma")
 actor A("Amministratore")
-actor RP("Provider di routing") <<sistema esterno>>
-actor DS("Fonte dati autorizzata") <<sistema esterno>>
+actor EXT("Servizio di routing esterno") <<sistema esterno>>
+actor OSM("OpenStreetMap (Overpass API)") <<sistema esterno>>
 systemBoundary aegis["AEGIS"]
-  UC01("UC-01 Pianificare un viaggio")
-  UC02("UC-02 Consultare un luogo")
-  UC03("UC-03 Inviare una segnalazione")
-  UC04("UC-04 Seguire una segnalazione")
-  UC05("UC-05 Moderare una segnalazione")
-  UC06("UC-06 Aggiornare una fonte")
-  UC07("UC-07 Autenticarsi")
-  UC08("UC-08 Gestire preferiti e storico")
-  UC09("UC-09 Registrarsi")
+  UC01("UC-01 Registrarsi")
+  UC02("UC-02 Consultare l’accessibilità di un’area")
+  UC03("UC-03 Pianificare un percorso")
+  UC04("UC-04 Inviare una segnalazione")
+  UC05("UC-05 Consultare le segnalazioni di un’area")
+  UC06("UC-06 Moderare le segnalazioni")
+  UC07("UC-07 Gestire preferiti e notifiche")
 end
-G --|> U
-R --|> U
-U --> UC01
-U --> UC02
+G --> UC01
+G --> UC02
+G --> UC03
+G --> UC05
+R --> UC02
 R --> UC03
-U --> UC04
-G --> UC09
+R --> UC04
+R --> UC05
 R --> UC07
-R --> UC08
-A --> UC05
 A --> UC06
-A --> UC07
-RP --> UC01
-DS --> UC06
-UC05 ..> : include UC07
-UC06 ..> : include UC07
-UC03 ..> : include UC07
-UC08 ..> : include UC07
+EXT --> UC03
+OSM --> UC02

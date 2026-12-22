@@ -1,27 +1,21 @@
 sequenceDiagram
-  accTitle: Diagramma di sequenza per UC-04 Seguire una segnalazione
-  accDescr {
-    L’utente inserisce un codice di tracking. Il controllo verifica il codice e restituisce solo lo stato pubblico consentito o un messaggio generico di codice non valido.
-  }
-  actor U as Ospite / Utente registrato
-  participant UI as WebInterface
-  participant API as ReportsTrackingAPI
-  participant UC as TrackReportControl
-  participant R as Report
-  U->>UI: Inserisce codice di tracking
-  UI->>API: Richiede stato (trackingCode)
-  API->>UC: trackByCode(trackingCode)
-  UC->>R: findByTrackingCode(trackingCode)
-  alt Codice valido
-    R-->>UC: Report trovato
-    UC->>R: getPublicSummary()
-    R-->>UC: Stato e note pubbliche (senza dati personali)
-    UC-->>API: Riepilogo stato
-    API-->>UI: 200 OK
-    UI-->>U: Mostra stato aggiornato della segnalazione
-  else Codice non valido o inesistente
-    R-->>UC: NotFound
-    UC-->>API: Codice non riconosciuto
-    API-->>UI: Risposta generica
-    UI-->>U: Mostra messaggio codice non valido
+  accTitle: Interazione prevista per UC-03
+  accDescr: L’utente inserisce origine, destinazione ed esigenze. Il servizio esterno calcola i percorsi, il sistema etichetta ogni tratto come accessibile, barriera nota o non verificato e ordina i percorsi. Senza percorsi disponibili l’esito è comunicato esplicitamente.
+  actor U as Ospite o Utente registrato
+  participant UI as Interfaccia
+  participant SYS as AEGIS
+  participant EXT as Servizio di routing esterno
+  participant DB as Dati di accessibilità
+  U->>UI: Inserisce origine, destinazione ed esigenze
+  UI->>SYS: Richiede i percorsi
+  SYS->>EXT: Calcola i percorsi possibili
+  alt Percorsi disponibili
+    EXT-->>SYS: Restituisce i percorsi con tempi e cambi
+    SYS->>DB: Recupera dati ufficiali e segnalazioni confermate dei tratti
+    SYS->>SYS: Assegna a ogni tratto l’etichetta e ordina i percorsi
+    SYS-->>UI: Restituisce i percorsi ordinati con gli avvisi
+    UI-->>U: Mostra prima i percorsi senza tratti non verificati
+  else Nessun percorso disponibile
+    EXT-->>SYS: Restituisce nessuna alternativa
+    SYS-->>U: Comunica che non ci sono percorsi
   end

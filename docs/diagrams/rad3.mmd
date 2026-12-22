@@ -1,34 +1,9 @@
-sequenceDiagram
-  accTitle: Diagramma di sequenza per UC-01 Pianificare un viaggio
-  accDescr {
-    L’utente richiede un percorso. Il controllo valida l’input, invoca il provider di routing, arricchisce i risultati con lo stato di accessibilità e gestisce input non valido, provider non disponibile o nessun percorso.
-  }
-  actor U as Ospite / Utente registrato
-  participant UI as WebInterface
-  participant API as RoutesAPI
-  participant UC as PlanRouteControl
-  participant RP as RoutingProviderAdapter
-  participant AF as AccessibilityFeature
-  U->>UI: Inserisce origine, destinazione ed esigenze
-  UI->>API: Richiesta calcolo percorso
-  API->>UC: validateAndPlan(params)
-  alt Input non valido
-    UC-->>API: Errore di validazione
-    API-->>UI: 400 Bad Request
-    UI-->>U: Evidenzia i campi da correggere
-  else Input valido
-    UC->>RP: computeRoutes(params)
-    alt Provider disponibile e percorsi trovati
-      RP-->>UC: Alternative e tratte
-      UC->>AF: getFeaturesAndCheckFreshness(tratte)
-      AF-->>UC: Caratteristiche verificate o Sconosciute
-      UC-->>API: Percorsi con stato di verifica
-      API-->>UI: Risultati percorsi
-      UI-->>U: Mostra alternative e tratti non verificati
-    else Provider non disponibile o nessun percorso
-      RP-->>UC: Errore o lista vuota
-      UC-->>API: Esito non disponibile
-      API-->>UI: Messaggio informativo
-      UI-->>U: Comunica indisponibilità senza dati non verificati
-    end
-  end
+stateDiagram-v2
+  accTitle: Stati di una segnalazione
+  accDescr: Ogni segnalazione entra in attesa di moderazione e da lì l’amministratore la conferma, la respinge, la segna come duplicata o la risolve. Ogni transizione aggiunge un evento alla cronologia, che non viene modificato o cancellato.
+  state "In attesa di moderazione" as A
+  A --> Confermata : conferma
+  A --> Respinta : respinta
+  A --> Duplicata : segnata come duplicata
+  A --> Risolta : risoluzione
+  note right of A : Ogni transizione registra data, autore, esito e motivazione

@@ -1,25 +1,18 @@
 sequenceDiagram
-  accTitle: Diagramma di sequenza per UC-07 Autenticarsi
-  accDescr {
-    L’utente inserisce le credenziali. Il controllo verifica l’identità e avvia la sessione con i ruoli oppure restituisce un errore generico.
-  }
-  actor U as Utente registrato / Amministratore
-  participant UI as WebInterface
-  participant API as AccountAPI
-  participant UC as AuthenticateUserControl
-  participant UA as UserAccount
-  U->>UI: Inserisce le credenziali
-  UI->>API: Richiede l'accesso
-  API->>UC: authenticate(credentials)
-  UC->>UA: verifyCredentials(credentials)
-  alt Credenziali valide
-    UA-->>UC: Utente e ruoli
-    UC-->>API: Sessione e ruoli
-    API-->>UI: 200 OK
-    UI-->>U: Accesso effettuato
-  else Credenziali errate
-    UA-->>UC: Verifica fallita
-    UC-->>API: Accesso negato
-    API-->>UI: 401 Unauthorized
-    UI-->>U: Messaggio generico di credenziali non valide
-  end
+  accTitle: Interazione prevista per UC-06
+  accDescr: L’amministratore autenticato consulta le segnalazioni in attesa con i filtri e registra la decisione con la motivazione. Il sistema verifica il ruolo, registra l’evento nella cronologia e aggiorna lo stato pubblico della segnalazione.
+  actor A as Amministratore
+  participant UI as Interfaccia
+  participant SYS as AEGIS
+  participant DB as Database
+  A->>UI: Accede al pannello riservato
+  UI->>SYS: Richiede le segnalazioni in attesa
+  SYS->>DB: Applica i filtri per area, tipo di problema e data
+  SYS-->>UI: Restituisce le segnalazioni in attesa
+  A->>UI: Sceglie la decisione e scrive la motivazione
+  UI->>SYS: Invia la decisione
+  SYS->>SYS: Verifica il ruolo amministratore
+  SYS->>DB: Registra l’evento con data, autore, esito e motivazione
+  note over SYS,DB: Cronologia append-only:<br/>nessun evento precedente<br/>viene modificato o cancellato
+  SYS-->>UI: Aggiorna lo stato della segnalazione
+  UI-->>A: Mostra l’esito della decisione

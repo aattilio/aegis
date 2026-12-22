@@ -1,0 +1,670 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  a4paper,
+  oneside,
+  openany,
+]{book}
+\usepackage[table]{xcolor}
+\definecolor{tabellaTestata}{HTML}{DBEEF5}
+\definecolor{tabellaFondo}{HTML}{F1F7FA}
+\definecolor{parthenopeBlu}{HTML}{1D3053}
+\definecolor{parthenopeCiano}{HTML}{00A9CE}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{3}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{longtable,booktabs,array,multirow}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+% Numerazione: sezioni con punto, sottosezioni e sottosottosezioni senza
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+% Titoli: grandi, grassetto, blu
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex\@plus -1ex \@minus -.2ex}{32.5pt\@plus .2ex}%
+  {\normalfont\Huge\bfseries\color{parthenopeBlu}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-11pt\@plus -1ex \@minus -.2ex}{11pt\@plus .2ex}%
+  {\normalfont\Large\bfseries\color{parthenopeBlu}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-14pt\@plus -1ex \@minus -.2ex}{10pt\@plus .2ex}%
+  {\normalfont\large\bfseries\color{parthenopeBlu}}}
+% Separazione tra numero e titolo
+\makeatletter
+\renewcommand{\@seccntformat}[1]{%
+  \@nameuse{the#1}%
+  \ifnum\csname c@#1\endcsname=\@ne \enspace\else \hspace{5pt}\fi}
+\makeatother
+\makeatother
+% Ogni sezione inizia su pagina nuova, con titolo in basso e pagina senza intestazione
+\preto\section{\clearpage\vspace*{39pt}\thispagestyle{plain}}
+\IfFileExists{needspace.sty}{\usepackage{needspace}\preto\subsection{\needspace{10\baselineskip}}}{}
+% Contatori per sezione
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\renewcommand{\thetable}{\arabic{section}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+% Intestazioni di pagina
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\itshape\nouppercase{\rightmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[italian]{babel}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+% Didascalie: tabelle in corsivo a sinistra, prospetti in corsivo centrati, figure piccole con punto
+\usepackage{caption}
+\DeclareCaptionType{prospetto}[Prospetto]
+\counterwithin{prospetto}{section}
+\renewcommand{\theprospetto}{\arabic{section}.\arabic{prospetto}}
+% Didascalie: tabelle in corsivo a sinistra, prospetti in corsivo centrati, figure piccole con punto
+\newcommand{\tabellacap}[1]{\par\nopagebreak\vskip 10pt\noindent{\refstepcounter{table}\itshape Tabella~\thetable: #1\par}}
+\newcommand{\prospettocap}[1]{\par\nopagebreak\vskip 12pt{\centering\refstepcounter{prospetto}\itshape Prospetto~\theprospetto: #1\par}}
+\newcommand{\figuracap}[1]{\par\nopagebreak\vskip 10pt{\centering\small\refstepcounter{figure}Figura~\thefigure. #1\par}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\arrayrulewidth}{0.45pt}
+\arrayrulecolor{parthenopeCiano}
+\rowcolors{2}{tabellaFondo}{white}
+\AtBeginEnvironment{longtable}{\fontsize{9.5}{11.5}\selectfont}
+% Celle di testata: grassetto blu
+\newcommand{\intestina}[1]{\begin{minipage}[b]{\linewidth}\raggedright\bfseries\color{parthenopeBlu}#1\end{minipage}}
+\makeatletter
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\vspace*{22\p@}}{}{}
+\patchcmd{\@makeschapterhead}{\vskip 40\p@}{\vskip 22\p@}{}{}
+\makeatother
+\newenvironment{tavolaverticale}
+  {\clearpage\def\altezzadiagramma{.67\textheight}}
+  {\clearpage}
+\newenvironment{tavolaorizzontale}
+  {\begin{landscape}\def\altezzadiagramma{.63\textwidth}}
+  {\end{landscape}}
+\newcommand{\altezzadiagramma}{.67\textheight}
+\newcommand{\diagramma}[3]{%
+  \begin{center}
+  \includegraphics[width=\linewidth,height=\altezzadiagramma,keepaspectratio]{#1}
+  \figuracap{#3}
+  \end{center}
+}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+\pagestyle{plain}
+
+% Keep paragraphs intact and reserve room for each heading and its lead.
+\interlinepenalty=10000
+% Capolettera in grassetto a inizio capoverso
+\newcommand{\capolettera}[1]{\par\nobreak\vskip 1.1ex\noindent\textbf{#1}\hspace{0.45em}\ignorespaces}
+
+\hypersetup{pdftitle={AEGIS: Documento di Analisi dei Requisiti (RAD)},pdfauthor={Alessio Attilio, Michela Rita Brancaccio, Andrea Plini},pdflang={it-IT},hidelinks}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent\includegraphics[width=.73\textwidth,height=32mm,keepaspectratio]{figure/parthenope-blu.pdf}\par
+\vspace{9mm}
+\noindent{\color{parthenopeCiano}\rule{\textwidth}{1.2pt}}\par
+\vfill
+{\raggedright
+  {\fontsize{64}{67}\selectfont\bfseries\color{parthenopeBlu} AEGIS\par}
+  \vspace{4mm}
+  {\LARGE\color{parthenopeBlu} Documento di Analisi dei Requisiti\par}
+  \vspace{10mm}
+  {\large Ingegneria del Software e Interazione Uomo-Macchina\par}
+}
+\vfill
+\noindent{\color{parthenopeCiano}\rule{\textwidth}{.6pt}}\par
+\vspace{5mm}
+\noindent\begin{minipage}[t]{.60\textwidth}
+  {\small\sffamily\bfseries\color{parthenopeBlu} CANDIDATI\par}
+  \vspace{2mm}
+  {\small
+  Alessio Attilio \hfill Matricola 0124003283\par
+  Michela Rita Brancaccio \hfill Matricola 0124003449\par
+  Andrea Plini \hfill Matricola 0124003364\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\textwidth}
+  {\small\sffamily\bfseries\color{parthenopeBlu} DOCENTE\par}
+  Prof.ssa Mariacarla Staffa
+\end{minipage}\par
+\vspace{6mm}
+{\small Anno accademico 2026/2027\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\pagestyle{plain}
+\renewcommand{\contentsname}{Sommario}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\section{INTRODUZIONE}\label{introduzione}
+
+\subsection{SCOPO DEL SISTEMA}\label{scopo-del-sistema}
+
+Lo scopo della web app Aegis è fornire supporto agli individui con disabilità nel pianificare i propri spostamenti in città, rendendo possibile informarsi sull'accessibilità delle varie infrastrutture e servizi, segnalando inoltre possibili guasti o barriere architettoniche.
+
+Il sistema mostrerà la fonte e la data di aggiornamento del dato. Un dato si considera ``scaduto'' se è più vecchio di 30 giorni.
+
+Se un dato di accessibilità è scaduto oppure assente, il sistema lo mostra come ``sconosciuto'' e, se è presente la data dell'ultimo aggiornamento, mostra anche quella data. Il sistema non usa quel dato per dichiarare accessibile un percorso o un luogo.
+
+L'utente può utilizzare Aegis per trovare e confrontare i percorsi, consultare le caratteristiche di un luogo. Inoltre, può inviare una segnalazione e visionare quelle già presenti.
+
+L'amministratore gestisce le segnalazioni conservando la cronologia.
+
+Nel prospetto seguente, per ogni obiettivo, viene indicato come verificheremo che sia raggiunto.
+
+\prospettocap{Obiettivi del sistema e criteri di verifica}
+
+\capolettera{Trovare e confrontare percorsi.} Le alternative rendono visibili barriere note e tratti non verificati.
+
+\capolettera{Consultare l'accessibilità.} Ogni caratteristica mostra stato, fonte e data di aggiornamento.
+
+\capolettera{Inviare e tracciare segnalazioni.} L'invio restituisce un codice utilizzabile per consultare lo stato.
+
+\capolettera{Moderare segnalazioni.} Le decisioni sono gestibili senza perdere la cronologia.
+
+\capolettera{Usare i flussi essenziali con tecnologie assistive.} Un utente che usa la tastiera o uno screen reader consulta un luogo, invia una segnalazione e ne segue lo stato.
+
+\subsection{AREA DI DOMINIO}\label{area-di-dominio}
+
+Il dominio prende come riferimento la pianificazione della mobilità urbana, i dati geospaziali del trasporto pubblico, l'accessibilità delle infrastrutture e il crowdsourcing moderato di segnalazioni. L'area presa in oggetto comprende la rete metropolitana, ferroviaria e di superficie della città di Napoli. Si prevede di integrare i dataset ufficiali dell'azienda di trasporto locale, la cui disponibilità è da verificare, tramite segnalazioni degli utenti.
+
+\subsection{DEFINIZIONI, ACRONIMI E ABBREVIAZIONI}\label{definizioni-acronimi-e-abbreviazioni}
+
+I termini, le sigle e le abbreviazioni usati nel documento sono raccolti nel \hyperref[glossario]{Glossario}, in fondo al documento.
+
+\subsection{PANORAMICA}\label{panoramica}
+
+Il documento è suddiviso in quattro parti.
+
+Il capitolo due è dedicato alla descrizione della situazione attuale.
+
+Il capitolo tre presenta il sistema che abbiamo deciso di presentare (requisiti funzionali e non, vincoli e modelli del sistema).
+
+Il capitolo quattro presenta l'interfaccia utente e la valutazione dell'usabilità.
+
+Infine, il glossario.
+
+\section{SISTEMA CORRENTE}\label{sistema-corrente}
+
+Il progetto è di tipo greenfield (sviluppo ex-novo): non esiste attualmente un sistema centralizzato dedicato al monitoraggio collaborativo dell'accessibilità urbana nell'area di riferimento.
+
+Attualmente gli utenti si affidano a bollettini statici sui siti istituzionali (spesso non aggiornati sui guasti improvvisi) o a segnalazioni informali su canali social.
+
+\section{SISTEMA PROPOSTO}\label{sistema-proposto}
+
+\subsection{PANORAMICA}\label{panoramica-1}
+
+La piattaforma vuole offrire un sistema di consultazione pubblica con ricerca per area, mappa interattiva affiancata da vista testuale equivalente, informazioni sull'accessibilità e pianificazione di percorsi adatti in base alle esigenze.
+
+Vengono distinte le caratteristiche verificate, che siano negative o positive, da quelle scadute o sconosciute, in quest'ultimo caso mostrate come sconosciute. Le segnalazioni inviate dagli utenti seguono un ciclo append-only.
+
+\textbf{Provenienza dei dati.} Le informazioni di accessibilità di base, informazioni sulle fermate, linee, eventuali guasti provengono dai dataset ufficiali in formato GTFS. Altre informazioni non ufficiali o non coperte dal GTFS dipendono dalle segnalazioni confermate dagli amministratori. Vengono inoltre conservati fonte e data di osservazione di ogni segnalazione.
+
+\textbf{Accesso.} La consultazione e il tracking sono disponibili anche per l'ospite, senza richiedere la registrazione. L'autenticazione è invece richiesta per le operazioni quali notifiche, preferiti, invio di una segnalazione, storico delle segnalazioni e tutte le operazioni amministrative.
+
+\subsection{REQUISITI FUNZIONALI}\label{requisiti-funzionali}
+
+La tabella raccoglie i comportamenti richiesti, il responsabile dell'azione, la priorità e i casi d'uso che li realizzano.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0900}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1600}}@{}}
+\toprule\noalign{}
+\rowcolor{tabellaTestata}
+\intestina{ID} & \intestina{Responsabile dell'azione} & \intestina{Azione richiesta} & \intestina{Priorità} & \intestina{Caso d'uso} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FR-01 & Sistema & Mostrare le informazioni e le segnalazioni per l'area richiesta sulla mappa e in un elenco testuale. & Must & UC-02 \\
+FR-02 & Sistema & Fornire informazioni su ascensori, rampe, percorsi tattili e annunci sonori, riguardanti lo stato di accessibilità dell'area richiesta. Ognuno possiede stato, fonte e data. & Must & UC-02 \\
+FR-03 & Sistema & Mostrare un dato assente o più vecchio di 30 giorni come ``sconosciuto'' e non utilizzarlo per dichiarare accessibile un luogo o un percorso. & Must & UC-02 \\
+FR-04 & Ospite e Utente registrato & Inserire origine, destinazione ed esigenze ed ottenere zero o più percorsi con tempi e cambi. & Must & UC-03 \\
+FR-05 & Sistema & Ogni tratto riceve un'etichetta (accessibile, barriera nota, non verificato), in base ai dati ufficiali o alle segnalazioni confermate dall'amministratore. & Must & UC-03 \\
+FR-06 & Ospite e Utente registrato & Aprire la pagina di un luogo e controllare gli elementi riguardanti l'accessibilità, con fonte e data di ogni informazione. & Must & UC-02 \\
+FR-07 & Utente registrato & Segnalare problematiche indicando luogo, data, tipo di problema e descrizione. & Must & UC-04 \\
+FR-08 & Sistema & Generare un codice univoco che permette all'utente di consultare lo stato della propria segnalazione senza rilasciare dati personali. & Must & UC-04 \\
+FR-09 & Sistema & Mostrare le segnalazioni già presenti per un'area o un luogo, contrassegnando con ``confermate'' le segnalazioni verificate. & Must & UC-05 \\
+FR-10 & Sistema & Mostrare le migliori soluzioni di viaggio in base alle esigenze dell'utente, inserendo prima quelle senza tratti non verificati, ma mostrando anche le altre con avviso. & Should & UC-03 \\
+FR-11 & Sistema & Permettere di filtrare luoghi e percorsi in base alle esigenze specifiche. & Should & UC-02, UC-03 \\
+FR-12 & Amministratore & Confermare, respingere, segnare come duplicata o risolvere una segnalazione. Scrivere una motivazione per ogni decisione, mantenendo sempre la cronologia completa delle decisioni. & Must & UC-06 \\
+FR-13 & Amministratore & Offrire una vista delle segnalazioni in attesa, filtrate per area, tipo di problema e data. & Should & UC-06 \\
+FR-14 & Utente registrato & Salvare luoghi preferiti. & Should & UC-07 \\
+FR-15 & Utente registrato & Ricevere notifiche se attivate, in caso cambino le condizioni dei luoghi preferiti o lo stato delle proprie segnalazioni. & Could & UC-07 \\
+FR-16 & Ospite & Creare un account registrandosi con indirizzo email e password. Il sistema attiva l'account dopo la verifica dell'indirizzo. & Should & UC-01 \\
+FR-17 & Utente registrato e Amministratore & Autenticarsi con le proprie credenziali per accedere a preferiti, notifiche, storico delle segnalazioni e alle operazioni amministrative, secondo il proprio ruolo. & Must & UC-07, UC-06 \\
+FR-18 & Sistema & Importare e aggiornare i dataset ufficiali GTFS, pubblicando i dati solo al termine di un'importazione completa e riuscita e registrandone la data di aggiornamento. & Must & UC-02, UC-03 \\
+\end{longtable}
+\tabellacap{Requisiti funzionali}
+
+\phantomsection
+\addcontentsline{toc}{subsection}{CRITERI DI ACCETTAZIONE FR}
+\subsubsection*{CRITERI DI ACCETTAZIONE FR}\label{criteri-di-accettazione-fr}
+
+Per ogni requisito funzionale indichiamo la condizione che deve risultare vera per considerarlo soddisfatto.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.9000}}@{}}
+\toprule\noalign{}
+\rowcolor{tabellaTestata}
+\intestina{ID} & \intestina{Criterio di accettazione} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FR-01 & Una ricerca su un'area restituisce gli stessi luoghi sia sulla mappa sia nell'elenco testuale. Ogni luogo mostra le sue informazioni di accessibilità. \\
+FR-02 & Per ogni elemento sono visibili stato, fonte e data di aggiornamento. \\
+FR-03 & Un dato più vecchio di 30 giorni non viene mai usato per dichiarare accessibile un luogo o un percorso: viene mostrato come ``sconosciuto''. \\
+FR-04 & Data origine, destinazione ed esigenze, il sistema restituisce zero o più percorsi con tempi stimati e cambi. \\
+FR-05 & Ogni tratto del percorso proposto mostra una delle tre etichette: accessibile, barriera nota, non verificato. \\
+FR-06 & La scheda del luogo mostra tutte le caratteristiche disponibili con fonte e data. Un dato assente è indicato come ``sconosciuto''. \\
+FR-07 & Dopo l'invio, da parte di un utente autenticato, la segnalazione risulta visibile tra quelle in attesa di moderazione per quell'area. \\
+FR-08 & L'utente riceve un codice che, inserito, mostra lo stato attuale della segnalazione. \\
+FR-09 & Le segnalazioni di un'area sono visibili a tutti, con distinzione chiara tra confermate e in attesa. \\
+FR-10 & I percorsi sono ordinati e il primo della lista è quello più adatto alle esigenze dichiarate. \\
+FR-11 & Attivando un filtro, luoghi e percorsi che non lo soddisfano scompaiono dai risultati. \\
+FR-12 & Ogni decisione dell'amministratore è registrata con data, autore ed esito. Nessuna decisione precedente viene cancellata. \\
+FR-13 & L'amministratore riesce a ridurre le segnalazioni in attesa ai soli casi di interesse usando i filtri. \\
+FR-14 & Possibilità di salvare un luogo nei preferiti. \\
+FR-15 & Un luogo salvato nei preferiti. \\
+FR-16 & Un ospite che completa la registrazione con un indirizzo valido ottiene un account attivo. Un indirizzo già registrato viene rifiutato con un messaggio chiaro. \\
+FR-17 & Con credenziali valide la sessione dà accesso solo alle funzioni del proprio ruolo. Con credenziali errate l'accesso è negato senza indicare quale campo non è corretto. \\
+FR-18 & Dopo un aggiornamento riuscito, fermate e linee compaiono aggiornate e ogni dato mostra la nuova data di aggiornamento. Se l'importazione fallisce resta pubblicato il dataset precedente, come previsto da NFR-09. \\
+\end{longtable}
+\tabellacap{Criteri di accettazione dei requisiti funzionali}
+
+\subsection{REQUISITI NON FUNZIONALI}\label{requisiti-non-funzionali}
+
+I requisiti non funzionali descrivono come deve funzionare il sistema. Sono divisi per categoria, come indicato nel template, e per ognuno è indicato un criterio di verifica.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\rowcolor{tabellaTestata}
+\intestina{Categoria} & \intestina{ID} & \intestina{Requisito} & \intestina{Criterio di verifica} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Interfaccia utente e fattori umani & NFR-01 & Consentire di completare i flussi essenziali da tastiera e con screen reader secondo WCAG 2.1 livello AA. & Si usano tutte le funzioni principali senza mouse e con lo screen reader. \\
+ & NFR-02 & Fornire una vista testuale equivalente alle informazioni presentate sulla mappa. & Verifica di parità informativa tra vista mappa e vista elenco testuale per le medesime ricerche. \\
+ & NFR-03 & Garantire contrasto cromatico adeguato e leggibilità con zoom fino al 200\%. & Con lo zoom al 200\% non si perde nulla e ogni stato ha anche una scritta. \\
+ & NFR-04 & Consentire agli utenti di completare autonomamente i flussi principali e registrare tempi ed errori. & Nel test di usabilità almeno 17 prove su 20 sono riuscite senza aiuto. \\
+Documentazione & NFR-05 & Il sistema è accompagnato da una guida utente scritta in linguaggio semplice e raggiungibile da ogni pagina dell'app. & La guida spiega come cercare un luogo, pianificare un percorso e inviare una segnalazione. \\
+Considerazioni hardware & NFR-06 & Garantire la fruibilità dell'interfaccia web su browser desktop e dispositivi mobili (responsive design). & Si prova su Chrome, Firefox, Safari ed Edge, da computer e da smartphone. \\
+Caratteristiche delle prestazioni & NFR-07 & Rispondere rapidamente alle richieste di caricamento della mappa, dei luoghi e dei percorsi. & Quasi tutte le risposte (95\%) arrivano in meno di 2 secondi. \\
+Gestione errori e condizioni limite & NFR-08 & Quando si verifica un errore, il sistema mostra un messaggio chiaro, senza termini tecnici, che spiega all'utente cosa fare per continuare. & Si provocano errori e si controlla che i messaggi siano chiari e letti dallo screen reader. \\
+ & NFR-09 & Se l'aggiornamento dei dati da OpenStreetMap non va a buon fine, restano i dati di prima. & Si simula un aggiornamento fallito e si controlla che i dati non cambino. \\
+Interfacciamento del sistema & NFR-10 & L'app legge i dati delle stazioni da OpenStreetMap (tramite Overpass API) e usa un servizio esterno per calcolare i percorsi. & Si carica un file di prova e le fermate compaiono sulla mappa. \\
+Problemi di qualità & NFR-11 & Ogni informazione mostra da dove viene (OpenStreetMap o segnalazione confermata) e quando è stata aggiornata. & Si interroga OpenStreetMap per un'area di prova e le stazioni compaiono sulla mappa. \\
+Modifiche del sistema & NFR-12 & La soglia di 30 giorni, dopo la quale un dato diventa sconosciuto, si può cambiare senza modificare il codice. & Si cambia la soglia e si verifica che i dati diventano sconosciuti secondo il nuovo valore. \\
+Ambiente fisico & NFR-13 & L'app è utilizzabile in mobilità (alla fermata, in stazione), anche con luce forte, in ambienti rumorosi e con connessione instabile. & Con la rete lenta o assente l'app mostra un messaggio di caricamento o di errore, mai una pagina vuota. \\
+Problemi di sicurezza & NFR-14 & Proteggere le comunicazioni con HTTPS/TLS e applicare il controllo degli accessi basato sui ruoli (RBAC). & Verifica del protocollo HTTPS su tutti gli endpoint e rifiuto lato server delle operazioni riservate per ruoli non autorizzati. \\
+ & NFR-15 & Applicare validazione server-side degli input, rate limiting e protezione da injection. & Test con input malformati e tentativi di injection verificando il rifiuto senza effetti sui dati. \\
+ & NFR-16 & Minimizzare i dati personali e separare l'identità dell'autore dai contenuti pubblici delle segnalazioni. & Verifica che endpoint pubblici e pagine di tracking non espongono email o identificativi dell'utente (conformità GDPR). \\
+ & NFR-17 & Accettare solo file immagine non superiori a 5 MB e verificarne tipo, integrità e sicurezza prima della pubblicazione. & Accettare file immagine validi fino a 5 MB. Rifiutare file più grandi o con estensione, tipo MIME e firma del contenuto discordanti. Rifiutare o mantenere in quarantena i file se la scansione fallisce o non è disponibile. \\
+Problemi di risorse e gestione & NFR-18 & I dati vengono salvati con backup periodici e lo storico delle decisioni di moderazione non si può cancellare. & Si ripristinano i dati da un backup e si verifica che non esista alcun modo per modificare o cancellare gli eventi dello storico. \\
+Caratteristiche delle prestazioni & NFR-19 & L'app conserva per un po' di tempo i dati già scaricati da OpenStreetMap, così non lo interroga a ogni apertura della mappa. & Si apre due volte la stessa area. La seconda volta i dati arrivano senza una nuova richiesta a OpenStreetMap. \\
+Problemi di risorse e gestione & NFR-20 & Sulla mappa compare la dicitura ``\textcopyright{} OpenStreetMap contributors'', come richiesto dalla licenza dei dati. & Si controlla che la dicitura compaia sulla mappa. \\
+\end{longtable}
+\tabellacap{Requisiti non funzionali}
+
+\subsection{VINCOLI}\label{vincoli}
+
+I vincoli sono dettati dal committente o da limiti hardware o software: non descrivono cosa fa il sistema, ma limitano le scelte con cui viene realizzato.
+
+\prospettocap{Vincoli}
+
+\subsubsection*{Vincoli tecnologici}
+
+\capolettera{Piattaforma.} web app responsive e installabile come PWA, utilizzabile da computer e smartphone tramite browser, senza installare nulla.
+\capolettera{Linguaggi e strumenti.} backend in Python con Flask. Interfaccia in HTML, CSS (Bootstrap) e JavaScript. Mappa realizzata con Leaflet.
+\capolettera{Database.} database relazionale SQLite, gestito tramite SQLAlchemy.
+\capolettera{Fonte dei dati.} le stazioni e le loro caratteristiche provengono da OpenStreetMap, interrogato tramite Overpass API.
+
+\subsubsection*{Vincoli legali}
+
+\capolettera{Protezione dei dati.} i dati personali sono trattati secondo il GDPR e ridotti al minimo. Le segnalazioni possono rivelare informazioni sulla salute, quindi non sono mai associate pubblicamente al loro autore.
+\capolettera{Accessibilità.} l'obiettivo è il livello AA delle linee guida WCAG 2.1.
+\capolettera{Licenza dei dati.} i dati di OpenStreetMap sono distribuiti con licenza ODbL, che richiede di citare la fonte.
+
+\subsubsection*{Vincoli di progetto}
+
+\capolettera{Area geografica.} il progetto pilota riguarda la città di Napoli.
+\capolettera{Validità dei dati.} un dato più vecchio di 30 giorni è considerato scaduto.
+\capolettera{Tempi e risorse.} il sistema è sviluppato da un gruppo di tre studenti nei tempi del corso. Il prototipo copre le funzioni principali, non tutto il sistema.
+
+\subsection{SCENARI}\label{scenari}
+
+Gli scenari seguenti descrivono gli utilizzi principali del sistema e collegano i requisiti ai casi d'uso.
+
+\prospettocap{Scenari di utilizzo di AEGIS}
+
+\textbf{Registrarsi.} Un ospite crea un account con indirizzo email e password: dopo la verifica dell'indirizzo il sistema attiva l'account, mentre un indirizzo già registrato viene rifiutato con un messaggio chiaro (UC-01).
+
+\textbf{Consultare un'area.} Una persona che si sposta in carrozzina cerca una stazione: il sistema la mostra sulla mappa e nell'elenco testuale e, aprendo la pagina del luogo, la persona trova ascensori, rampe, percorsi tattili e annunci sonori con stato, fonte e data di aggiornamento. Una caratteristica segnalata più di 30 giorni prima appare come ``sconosciuta'' e non viene usata per dichiarare accessibile la stazione (UC-02).
+
+\textbf{Pianificare un percorso.} Un ospite inserisce origine, destinazione e le proprie esigenze: il sistema restituisce zero o più percorsi con tempi e cambi e per ogni tratto un'etichetta tra accessibile, barriera nota e non verificato. I percorsi senza tratti non verificati compaiono prima e gli altri sono mostrati con un avviso (UC-03).
+
+\textbf{Inviare una segnalazione.} Un utente registrato segnala un ascensore guasto indicando luogo, data, tipo di problema e descrizione: il sistema registra la segnalazione tra quelle in attesa di moderazione per l'area e restituisce un codice univoco (UC-04).
+
+\textbf{Seguire le segnalazioni.} Un ospite apre l'area e vede le segnalazioni già presenti, con distinzione chiara tra confermate e in attesa. Con il codice ricevuto in fase di invio, l'autore consulta lo stato della propria segnalazione senza fornire dati personali (UC-05).
+
+\textbf{Moderare una segnalazione.} L'amministratore consulta le segnalazioni in attesa filtrate per area, tipo di problema e data, conferma quella valida e scrive la motivazione della decisione. La segnalazione confermata diventa visibile a tutti come ``confermata'' e la cronologia completa delle decisioni resta consultabile (UC-06).
+
+\textbf{Preferiti e notifiche.} Un utente registrato accede con le proprie credenziali, salva una stazione tra i preferiti e, se le ha attivate, riceve una notifica quando le condizioni del luogo o lo stato della propria segnalazione cambiano (UC-07).
+
+\subsection{UTENTI DEL SISTEMA}\label{utenti-del-sistema}
+
+L'Ospite usa le funzioni pubbliche senza account: consulta mappa ed elenco dei luoghi, pianifica percorsi, consulta le segnalazioni di un'area e segue una segnalazione tramite codice.
+
+L'Utente registrato, dopo l'autenticazione, usa le funzioni pubbliche e in più invia segnalazioni, salva luoghi preferiti e riceve notifiche.
+
+L'Amministratore, dopo l'autenticazione, accede alle operazioni amministrative: consulta le segnalazioni in attesa con i filtri e le modera conservando la cronologia delle decisioni.
+
+Il Sistema importa i dataset ufficiali GTFS (FR-18), mostra le informazioni e genera i codici univoci. Per il calcolo dei percorsi usa un servizio esterno (NFR-10), mentre le stazioni e le loro caratteristiche provengono da OpenStreetMap, interrogato tramite Overpass API (vincoli tecnologici).
+
+\subsection{MODELLI DEI CASI D'USO}\label{modelli-dei-casi-duso}
+
+\subsubsection*{Diagramma globale}\label{diagramma-globale}
+
+Il diagramma mostra i sette casi d'uso del sistema e gli attori che vi partecipano. La consultazione e il tracking sono pubblici, mentre invio, funzioni personali e operazioni amministrative richiedono registrazione e autenticazione. L'importazione dei dataset GTFS (FR-18) resta un'attività interna del Sistema a supporto di UC-02 e UC-03, quindi non compare come caso d'uso autonomo.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad1.png}{3.1}{Diagramma globale dei casi d'uso di AEGIS}
+\end{tavolaverticale}
+
+\subsubsection*{Specifiche dei casi d'uso}\label{specifiche-dei-casi-duso}
+
+\subsubsection*{UC-01: Registrarsi}\label{uc-01-registrarsi}
+
+\capolettera{Attore principale.} Ospite
+
+\capolettera{Precondizioni.} L'ospite non dispone di un account.
+
+\capolettera{Postcondizioni.} L'account è attivo e l'ospite può autenticarsi.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'ospite inserisce indirizzo email e password. Il sistema verifica l'indirizzo e attiva l'account (FR-16).
+
+\capolettera{Flussi alternativi}\mbox{}
+
+Se l'indirizzo è già registrato, il sistema rifiuta la registrazione con un messaggio chiaro.
+
+
+\subsubsection*{UC-02: Consultare l'accessibilità di un'area}\label{uc-02-consultare-laccessibilita-di-unarea}
+
+\capolettera{Attori partecipanti.} Ospite e Utente registrato, senza autenticazione.
+
+\capolettera{Precondizioni.} Nessuna, la funzione è pubblica.
+
+\capolettera{Postcondizioni.} I luoghi dell'area sono visibili su mappa e nell'elenco testuale con le informazioni di accessibilità.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'utente cerca un'area. Il sistema mostra gli stessi luoghi su mappa e nell'elenco (FR-01) e, per ogni caratteristica, stato, fonte e data di aggiornamento (FR-02). Un dato assente o più vecchio di 30 giorni è mostrato come ``sconosciuto'' e non è usato per dichiarare accessibile un luogo o un percorso (FR-03). Dalla mappa o dall'elenco l'utente apre la pagina di un luogo (FR-06). Le fermate e le linee mostrate provengono dai dataset GTFS importati con FR-18.
+
+\capolettera{Flussi alternativi}\mbox{}
+
+L'utente attiva un filtro per le esigenze specifiche e i luoghi che non lo soddisfano scompaiono dai risultati (FR-11).
+
+
+\subsubsection*{UC-03: Pianificare un percorso}\label{uc-03-pianificare-un-percorso}
+
+\capolettera{Attori partecipanti.} Ospite e Utente registrato, senza autenticazione.
+
+\capolettera{Precondizioni.} Nessuna, la funzione è pubblica.
+
+\capolettera{Postcondizioni.} L'utente vede zero o più percorsi con tempi, cambi e etichette di accessibilità.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'utente inserisce origine, destinazione ed esigenze e il sistema restituisce zero o più percorsi con tempi e cambi (FR-04). Ogni tratto riceve l'etichetta accessibile, barriera nota o non verificato, in base ai dati ufficiali o alle segnalazioni confermate dall'amministratore (FR-05). I dati ufficiali provengono dai dataset GTFS importati con FR-18. I percorsi sono ordinati e i primi sono quelli senza tratti non verificati, gli altri sono mostrati con un avviso (FR-10).
+
+\capolettera{Flussi alternativi}\mbox{}
+
+L'utente attiva un filtro e i percorsi che non lo soddisfano scompaiono (FR-11). Se non esistono percorsi, il sistema comunica l'esito.
+
+
+\subsubsection*{UC-04: Inviare una segnalazione}\label{uc-04-inviare-una-segnalazione}
+
+\capolettera{Attore principale.} Utente registrato autenticato.
+
+\capolettera{Precondizioni.} L'utente ha una sessione attiva.
+
+\capolettera{Postcondizioni.} La segnalazione è registrata in attesa di moderazione e l'utente possiede il codice univoco.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'utente indica luogo, data, tipo di problema e descrizione (FR-07). Il sistema registra la segnalazione, la rende visibile tra quelle in attesa di moderazione per l'area e genera un codice univoco che permette di consultare lo stato senza rilasciare dati personali (FR-08).
+
+\capolettera{Flussi alternativi}\mbox{}
+
+Se l'utente allega una foto, il sistema accetta solo file immagine validi fino a 5 MB e rifiuta quelli con tipo, estensione o firma non coerenti (NFR-17). Dati incompleti producono un rifiuto senza registrare la segnalazione.
+
+
+\subsubsection*{UC-05: Consultare le segnalazioni di un'area}\label{uc-05-consultare-le-segnalazioni-di-unarea}
+
+\capolettera{Attori partecipanti.} Ospite e Utente registrato, senza autenticazione.
+
+\capolettera{Precondizioni.} Nessuna, la funzione è pubblica.
+
+\capolettera{Postcondizioni.} Le segnalazioni dell'area sono visibili con lo stato attuale.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'utente apre un'area o un luogo e il sistema mostra le segnalazioni già presenti, contrassegnando come ``confermate'' quelle verificate (FR-09). Inserendo il codice ricevuto in fase di invio, l'utente consulta lo stato attuale di una segnalazione (FR-08).
+
+\capolettera{Vincoli.} Le pagine pubbliche e di tracking non espongono email o identificativi dell'autore (NFR-16).
+
+
+\subsubsection*{UC-06: Moderare le segnalazioni}\label{uc-06-moderare-le-segnalazioni}
+
+\capolettera{Attore principale.} Amministratore autenticato.
+
+\capolettera{Precondizioni.} L'amministratore ha una sessione attiva con il proprio ruolo, ottenuta autenticandosi con le proprie credenziali (FR-17).
+
+\capolettera{Postcondizioni.} La segnalazione ha lo stato aggiornato e la cronologia conserva un evento in più.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'amministratore consulta la vista delle segnalazioni in attesa, filtrate per area, tipo di problema e data (FR-13). Per ciascuna può confermare, respingere, segnare come duplicata o risolvere, scrivendo una motivazione (FR-12). Il sistema registra ogni decisione con data, autore ed esito e non cancella le decisioni precedenti.
+
+\capolettera{Flussi alternativi}\mbox{}
+
+I filtri permettono di ridurre le segnalazioni in attesa ai soli casi di interesse (FR-13).
+
+
+\subsubsection*{UC-07: Gestire preferiti e notifiche}\label{uc-07-gestire-preferiti-e-notifiche}
+
+\capolettera{Attore principale.} Utente registrato autenticato.
+
+\capolettera{Precondizioni.} L'utente ha una sessione attiva.
+
+\capolettera{Postcondizioni.} I preferiti e le notifiche dell'account riflettono le scelte salvate.
+
+\capolettera{Flusso principale}\mbox{}
+
+L'utente si autentica con le proprie credenziali (FR-17), salva i luoghi preferiti (FR-14) e, se le ha attivate, riceve notifiche quando cambiano le condizioni dei luoghi preferiti o lo stato delle proprie segnalazioni (FR-15).
+
+\capolettera{Flussi alternativi}\mbox{}
+
+Con credenziali errate l'accesso è negato senza indicare quale campo non è corretto (FR-17).
+
+
+\subsection{MODELLO DEGLI OGGETTI}\label{modello-degli-oggetti}
+
+Il modello raccoglie le informazioni citate dai requisiti: account e ruoli, luoghi con le caratteristiche di accessibilità, segnalazioni con la cronologia delle decisioni, preferiti, notifiche, fermate e linee provenienti dai dataset GTFS, percorsi con i tratti etichettati. Ogni caratteristica conserva stato, fonte e data di aggiornamento e un dato più vecchio di 30 giorni diventa sconosciuto. Ogni decisione di moderazione è un evento con data, autore, esito e motivazione e la cronologia è append-only (FR-12).
+
+\begin{tavolaverticale}
+\diagramma{../images/rad2.png}{3.2}{Modello degli oggetti di AEGIS}
+\end{tavolaverticale}
+
+\subsection{DIAGRAMMA DI STATO DELLA SEGNALAZIONE}\label{diagramma-di-stato-della-segnalazione}
+
+Una segnalazione entra sempre nello stato ``in attesa di moderazione''. L'amministratore la conferma, la respinge, la segna come duplicata o la risolve (FR-12): ogni transizione aggiunge un evento alla cronologia e gli eventi precedenti non vengono cancellati.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad3.png}{3.3}{Diagramma di stato della segnalazione}
+\end{tavolaverticale}
+
+\subsection{DIAGRAMMI DI SEQUENZA}\label{diagrammi-di-sequenza}
+
+Per ogni caso d'uso mostriamo l'interazione prevista tra la persona, l'interfaccia, il sistema e i componenti esterni coinvolti.
+
+\subsubsection*{UC-01: Registrarsi}\label{uc-01-registrarsi-seq}
+
+Un ospite crea l'account e il sistema attiva la sessione di verifica dell'indirizzo email. Un indirizzo già registrato produce un rifiuto esplicito.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad4.png}{3.4}{Sequenza di UC-01 Registrarsi}
+\end{tavolaverticale}
+
+\subsubsection*{UC-02: Consultare l'accessibilità di un'area}\label{uc-02-consultare-laccessibilita-di-unarea-seq}
+
+La ricerca restituisce gli stessi luoghi su mappa e elenco e ogni caratteristica mostra stato, fonte e data. I dati assenti o più vecchi di 30 giorni compaiono come sconosciuti.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad5.png}{3.5}{Sequenza di UC-02 Consultare l'accessibilità di un'area}
+\end{tavolaverticale}
+
+\subsubsection*{UC-03: Pianificare un percorso}\label{uc-03-pianificare-un-percorso-seq}
+
+Il servizio esterno calcola i percorsi e il sistema aggiunge a ogni tratto l'etichetta di accessibilità prima di ordinare i risultati.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad6.png}{3.6}{Sequenza di UC-03 Pianificare un percorso}
+\end{tavolaverticale}
+
+\subsubsection*{UC-04: Inviare una segnalazione}\label{uc-04-inviare-una-segnalazione-seq}
+
+L'invio richiede la sessione attiva e restituisce il codice univoco per il tracking.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad7.png}{3.7}{Sequenza di UC-04 Inviare una segnalazione}
+\end{tavolaverticale}
+
+\subsubsection*{UC-05: Consultare le segnalazioni di un'area}\label{uc-05-consultare-le-segnalazioni-di-unarea-seq}
+
+Le segnalazioni dell'area sono pubbliche e il codice permette di seguire lo stato di una segnalazione senza dati personali.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad8.png}{3.8}{Sequenza di UC-05 Consultare le segnalazioni di un'area}
+\end{tavolaverticale}
+
+\subsubsection*{UC-06: Moderare le segnalazioni}\label{uc-06-moderare-le-segnalazioni-seq}
+
+Le decisioni dell'amministratore aggiornano lo stato e aggiungono un evento alla cronologia, che non viene mai riscritta.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad9.png}{3.9}{Sequenza di UC-06 Moderare le segnalazioni}
+\end{tavolaverticale}
+
+\subsubsection*{UC-07: Gestire preferiti e notifiche}\label{uc-07-gestire-preferiti-e-notifiche-seq}
+
+Dopo l'autenticazione l'utente gestisce i preferiti e riceve le notifiche se le ha attivate.
+
+\begin{tavolaverticale}
+\diagramma{../images/rad10.png}{3.10}{Sequenza di UC-07 Gestire preferiti e notifiche}
+\end{tavolaverticale}
+
+\clearpage
+
+\section{GLOSSARIO}\label{glossario}
+
+\capolettera{Append-only.} Modalità di registrazione in cui gli eventi si aggiungono senza essere modificati o cancellati.
+
+\capolettera{Codice univoco.} Codice generato dal sistema che permette di consultare lo stato di una segnalazione senza fornire dati personali.
+
+\capolettera{Dato scaduto.} Dato più vecchio di 30 giorni.
+
+\capolettera{Dato sconosciuto.} Dato assente o scaduto, mostrato come tale e non usato per dichiarare accessibile un luogo o un percorso.
+
+\capolettera{Flask.} Framework web in Python scelto per il backend (vincoli tecnologici).
+
+\capolettera{GDPR.} Regolamento (UE) 2016/679 sulla protezione dei dati personali.
+
+\capolettera{GTFS.} General Transit Feed Specification, formato dei dataset ufficiali di trasporto.
+
+\capolettera{Leaflet.} Libreria JavaScript usata per la mappa interattiva.
+
+\capolettera{Overpass API.} Servizio di interrogazione di OpenStreetMap dal quale provengono le stazioni e le loro caratteristiche.
+
+\capolettera{PWA.} Progressive Web App, applicazione web responsive installabile da browser senza passare da un negozio di applicazioni.
+
+\capolettera{PythonAnywhere.} Servizio di hosting in cloud per applicazioni Python, usato per pubblicare il prototipo di AEGIS.
+
+\capolettera{RBAC.} Role-Based Access Control, controllo degli accessi basato sui ruoli.
+
+\capolettera{SQLAlchemy.} Libreria usata per gestire il database relazionale SQLite (vincoli tecnologici).
+
+\capolettera{TPL.} Trasporto Pubblico Locale.
+
+\capolettera{Tracking.} Consultazione dello stato di una segnalazione tramite il codice univoco.
+
+\capolettera{WCAG 2.1.} Web Content Accessibility Guidelines, linee guida di accessibilità dei contenuti web. Il riferimento del progetto è il livello AA.
+
+
+\end{document}

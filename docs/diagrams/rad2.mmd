@@ -1,132 +1,68 @@
 classDiagram
-  accTitle: Diagramma UML delle classi del dominio di AEGIS
-  accDescr {
-    Classi Entity del dominio con attributi principali, enumerazioni e associazioni.
-    Mostra Place, AccessibilityFeature, Report, ReportEvent, UserAccount, DataSource, TransitLine e TransitStop con le relative molteplicità.
+  accTitle: Modello degli oggetti di AEGIS
+  accDescr: Il modello collega account, luoghi e caratteristiche di accessibilità, segnalazioni con la cronologia delle decisioni, preferiti, notifiche, fermate e linee dei dataset GTFS e percorsi con tratti etichettati.
+  class Utente {
+    id
+    email
+    password
+    ruolo
   }
-  class Place {
-    <<entity>>
-    PlaceId id
-    String name
-    PlaceType type
-    GeoPoint position
+  class Luogo {
+    id
+    nome
+    tipo
+    posizione
   }
-  class AccessibilityFeature {
-    <<entity>>
-    FeatureType type
-    FeatureState state
-    Instant observedAt
-    Instant validUntil
+  class Fermata {
+    dataAggiornamento
   }
-  class FeatureState {
-    <<enumeration>>
-    AVAILABLE
-    NOT_AVAILABLE
-    UNKNOWN
+  class Linea {
+    nome
   }
-  class Report {
-    <<entity>>
-    ReportId id
-    ReportCategory category
-    String description
-    Instant observedAt
-    Instant createdAt
-    ReportStatus status
-    String trackingCode
-    GeoPoint position
+  class CaratteristicaAccessibilita {
+    tipo
+    stato
+    fonte
+    dataAggiornamento
   }
-  class ReportStatus {
-    <<enumeration>>
-    IN_REVIEW
-    CONFIRMED
-    REJECTED
-    DUPLICATE
-    RESOLVED
+  class Segnalazione {
+    codice
+    tipoProblema
+    descrizione
+    dataOsservazione
+    stato
   }
-  class ReportAttachment {
-    <<entity>>
-    String storageKey
-    String mimeType
-    ScanResult scanResult
+  class EventoDecisione {
+    data
+    autore
+    esito
+    motivazione
   }
-  class ScanResult {
-    <<enumeration>>
-    PENDING
-    CLEAN
-    REJECTED
-    UNAVAILABLE
+  class Allegato {
+    tipoFile
+    dimensione
   }
-  class ReportEvent {
-    <<entity>>
-    ReportEventId id
-    ReportEventType type
-    String motivation
-    Instant occurredAt
+  class Preferito
+  class Notifica {
+    data
   }
-  class ReportEventType {
-    <<enumeration>>
-    CREATED
-    CONFIRMED
-    REJECTED
-    MARKED_DUPLICATE
-    RESOLVED
+  class Percorso {
+    tempoStimato
+    cambi
   }
-  class GeoPoint {
-    <<value object>>
-    double latitude
-    double longitude
+  class Tratto {
+    etichetta
   }
-  class UserAccount {
-    <<entity>>
-    UserId id
-    String email
-    Set~Role~ roles
-  }
-  class Role {
-    <<enumeration>>
-    REGISTERED_USER
-    ADMINISTRATOR
-  }
-  class FavoritePlace {
-    <<entity>>
-    Boolean notificationsConsent
-    Instant addedAt
-  }
-  class DataSource {
-    <<entity>>
-    SourceId id
-    String name
-    String version
-    Duration validity
-  }
-  class SourceSync {
-    <<entity>>
-    SyncResult result
-    Instant completedAt
-  }
-  class TransitLine {
-    <<entity>>
-    TransitLineId id
-    String name
-  }
-  class TransitStop {
-    <<entity>>
-    TransitStopId id
-    GeoPoint position
-  }
-
-  Place "1" *-- "0..*" AccessibilityFeature : possiede
-  Place "1" -- "0..*" TransitStop : ospita
-  TransitLine "1..*" -- "2..*" TransitStop : serve
-  Report "1" *-- "1..*" ReportEvent : registra
-  Report "0..*" -- "0..1" Place : riguarda
-  Report "1" *-- "0..1" ReportAttachment : allega
-  Report "0..*" -- "0..1" Report : duplicato di
-  Report "0..*" -- "1" UserAccount : inviata da
-  ReportEvent "0..*" -- "0..1" UserAccount : eseguito da
-  UserAccount "1" *-- "0..*" FavoritePlace : segue
-  FavoritePlace "0..*" -- "1" Place : riferito a
-  AccessibilityFeature "0..*" -- "1" DataSource : proviene da
-  TransitLine "0..*" -- "1" DataSource : importata da
-  TransitStop "0..*" -- "1" DataSource : importata da
-  SourceSync "0..*" -- "1" DataSource : aggiorna
+  Luogo <|-- Fermata
+  Linea "1" --> "*" Fermata : serve
+  Luogo "1" --> "*" CaratteristicaAccessibilita : espone
+  Utente "1" --> "*" Segnalazione : invia
+  Segnalazione "*" --> "1" Luogo : riguarda
+  Segnalazione "1" *--> "*" EventoDecisione : cronologia
+  Segnalazione "1" --> "*" Allegato : puo avere
+  Utente "1" --> "*" Preferito : salva
+  Preferito "*" --> "1" Luogo : indica
+  Utente "1" --> "*" Notifica : riceve
+  Percorso "1" --> "*" Tratto : composto da
+  Tratto ..> CaratteristicaAccessibilita : valuta
+  Tratto ..> Segnalazione : considera
