@@ -1,3 +1,4 @@
 # Versione Node.js usata per generare le immagini Mermaid.
 [tools]
 node = "24.22.3"
+uv = "0.13.13"

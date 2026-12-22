@@ -47,7 +47,7 @@ Generare le immagini dei diagrammi RAD e SDD con:
 make images
 ```
 
-Le immagini generate vengono salvate in `generated/images/`, esclusa da Git. Generarle con `make images` oppure con `script/genera_immagini.ps1` su Windows. Esaminare manualmente le immagini prima di condividerle. Il target genera solo immagini e non esegue controlli automatici. I controlli della build e i test applicativi non esistono finché ENG-03 non introduce una build.
+Le immagini generate vengono salvate in `generated/images/`, esclusa da Git. Su Windows usare `script/genera_immagini.ps1`. Il documento DOCX SDD è generato da `docs/content/sdd.json` con `make docx` e salvato in `generated/docx/`, anch'essa esclusa da Git. Esaminare manualmente le immagini e il DOCX prima di condividerli. Questi target non eseguono controlli automatici. I controlli della build e i test applicativi non esistono finché ENG-03 non introduce una build.
 
 ### Criteri di revisione
 

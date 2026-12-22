@@ -7,29 +7,34 @@ Documentazione per una piattaforma di mobilità urbana accessibile. L'applicazio
 | Percorso | Contenuto |
 |---|---|
 | `docs/RAD.md` | Analisi dei requisiti, attori, casi d'uso e criteri di accettazione. |
+| `docs/content/sdd.json` | Contenuto strutturato del documento di progettazione. |
+| `script/genera_docx.py` | Generatore DOCX riutilizzabile basato su blocchi JSON. |
 | `docs/diagrams/` | Sorgenti Mermaid per i diagrammi RAD e SDD. |
-| `generated/images/` | Immagini dei diagrammi generate dai sorgenti Mermaid. |
 | `docs/assets/` | Asset grafici dei documenti. |
 | `script/genera_immagini.ps1` | Generazione immagini Mermaid su Windows. |
 | `docs/template/` | Template documentali di riferimento. |
 | `config/documentation/` | Toolchain e configurazione Mermaid. |
 
-## Immagini dei diagrammi
+## Generazione di immagini e DOCX
 
-Le versioni degli strumenti sono dichiarate in `mise.toml`. Su Linux o macOS installare `mise` e predisporre Mermaid CLI e Chromium headless:
+Le versioni degli strumenti sono dichiarate in `mise.toml`. Su Linux o macOS installare `mise`, quindi predisporre Mermaid CLI e Chromium headless:
 
 ```sh
 make install-image-tools
-make images
+make docx
 ```
 
-Su Windows eseguire lo script PowerShell dalla radice del repository:
+Il generatore crea il documento DOCX da `docs/content/sdd.json` e incorpora le immagini generate. Salva immagini e documento in `generated/images/` e `generated/docx/`. La directory `generated/` è esclusa da Git.
+Per generare solo le immagini, eseguire `make images`.
+
+Su Windows eseguire lo script PowerShell per generare le immagini e poi il generatore DOCX:
 
 ```powershell
 .\script\genera_immagini.ps1
+mise exec -- uv run --with python-docx==1.2.0 python script/genera_docx.py
 ```
 
-Le immagini vengono salvate in `generated/images/`, esclusa da Git. I sorgenti Mermaid restano in `docs/diagrams/`. Esaminare manualmente le immagini generate. Questi comandi non eseguono test applicativi.
+Esaminare manualmente le immagini e il DOCX prima di condividerli. Questi comandi non eseguono test applicativi.
 
 ## Segnalazioni
 

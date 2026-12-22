@@ -13,13 +13,14 @@ IMAGE_SCALE ?= 2
 WORD_DIAGRAM_CONFIG ?= config/documentation/mermaid-word.json
 
 .DEFAULT_GOAL := help
-.PHONY: help install-tools install-image-tools check-node check-mermaid images
+.PHONY: help install-tools install-image-tools check-node check-mermaid images docx
 
 help:
 	@printf '%s\n' \
 	  'make install-tools       Install the pinned toolchain from mise.toml' \
 	  'make install-image-tools Install Mermaid CLI and Chromium headless' \
-	  'make images              Generate RAD and SDD diagram images in $(IMAGE_DIR)'
+	  'make images              Generate RAD and SDD diagram images in $(IMAGE_DIR)' \
+	  'make docx                Generate generated/docx/SDD.docx from JSON content'
 
 install-tools:
 	$(MISE) install
@@ -65,3 +66,6 @@ images: check-mermaid
 	  $(MERMAID) --configFile "$(WORD_DIAGRAM_CONFIG)" $(if $(PUPPETEER_CONFIG),--puppeteerConfigFile "$(PUPPETEER_CONFIG)") --input "$$f" --output "$$temporary_dir/sdd/sdd-$${n#sdd}.png" --outputFormat png --size "$(IMAGE_SIZE)" --scale "$(IMAGE_SCALE)" || exit 1; \
 	done; \
 	$(TOOL) node config/documentation/render-word-images.mjs "$$temporary_dir/rad" "$$temporary_dir/sdd" "$(IMAGE_DIR)"
+
+docx: images
+	$(TOOL) uv run --with 'python-docx==1.2.0' python3 script/genera_docx.py
