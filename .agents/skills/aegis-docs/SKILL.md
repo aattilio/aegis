@@ -5,7 +5,7 @@ description: Create or revise AEGIS RAD, SDD, template, and project documentatio
 
 # AEGIS documentation
 
-Use for changes to `docs/RAD.md`, `docs/SDD.md`, template files under `docs/template/`, or related project documentation.
+Use for changes to `docs/RAD.md`, `docs/content/sdd.json`, `script/genera_docx.py`, template files under `docs/template/`, or related project documentation.
 
 Apply the companion `aegis-antislop` skill to every documentation change. Use it to review evidence, traceability, wording, actors, failure paths, diagrams, and generated images.
 
@@ -17,4 +17,4 @@ Apply the companion `aegis-antislop` skill to every documentation change. Use it
 - Do not invent numeric thresholds, freshness periods, service levels, providers, or policy values. Identify the source and owner of each stated value. Mark unresolved values as TBD. Distinguish source facts from calculated results and document the rule and inputs for derived values. Use stable names for requirements and domain concepts rather than duplicating subtly different labels.
 - When a workflow spans the database and object storage or another external system, document the commit boundary, private or pending state, and retry or cleanup behavior. Do not describe those operations as one atomic transaction unless the selected systems provide that guarantee.
 - Keep Markdown files in `docs/`. Link the source DOCX and extracted assets at their actual paths. The template is a reference artifact, not an export target.
-- Generate diagram images with `make images` when RAD, SDD, or Mermaid tooling changes. Review the generated images manually. Do not add a DOCX generation workflow.
+- Generate diagram images with `make images` or `script/genera_immagini.ps1` on Windows when RAD, SDD, or Mermaid tooling changes. Review the generated images manually. Generate the SDD DOCX from its structured JSON content with `make docx`.
