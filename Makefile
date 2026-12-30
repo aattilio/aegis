@@ -28,8 +28,8 @@ install-tools:
 	$(MISE) install
 
 install-image-tools: install-tools
-	$(TOOL) npm ci --prefix config/documentation
-	$(TOOL) npm exec --prefix config/documentation -- puppeteer browsers install chrome-headless-shell
+	$(TOOL) pnpm install --frozen-lockfile --dir config/documentation
+	$(TOOL) pnpm exec --dir config/documentation puppeteer browsers install chrome-headless-shell
 
 check-node: install-tools
 	@actual="$$($(TOOL) node --version | sed 's/^v//')"; \
