@@ -2,8 +2,8 @@
 
 MISE ?= mise
 TOOL := $(MISE) exec --
-MERMAID_BIN ?= config/documentation/node_modules/.bin/mmdc
-PUPPETEER_BIN ?= config/documentation/node_modules/.bin/puppeteer
+MERMAID_BIN ?= node_modules/.bin/mmdc
+PUPPETEER_BIN ?= node_modules/.bin/puppeteer
 MERMAID ?= $(TOOL) $(MERMAID_BIN)
 PUPPETEER ?= $(TOOL) $(PUPPETEER_BIN)
 PUPPETEER_CONFIG ?=
@@ -28,8 +28,8 @@ install-tools:
 	$(MISE) install
 
 install-image-tools: install-tools
-	$(TOOL) pnpm install --frozen-lockfile --dir config/documentation
-	$(TOOL) pnpm exec --dir config/documentation puppeteer browsers install chrome-headless-shell
+	$(TOOL) pnpm install --frozen-lockfile
+	$(TOOL) pnpm exec puppeteer browsers install chrome-headless-shell
 
 check-node: install-tools
 	@actual="$$($(TOOL) node --version | sed 's/^v//')"; \
@@ -39,7 +39,7 @@ check-node: install-tools
 	fi
 
 check-mermaid: check-node
-	@expected="$$($(TOOL) node -p "require('./config/documentation/package.json').devDependencies['@mermaid-js/mermaid-cli']")"; \
+	@expected="$$($(TOOL) node -p "require('./package.json').devDependencies['@mermaid-js/mermaid-cli']")"; \
 	if [ ! -x "$(MERMAID_BIN)" ]; then \
 	  printf 'Mermaid CLI non trovato. Eseguire make install-image-tools.\n' >&2; \
 	  exit 1; \
@@ -67,7 +67,7 @@ images: check-mermaid
 	  n=$$(basename "$$f" .mmd); \
 	  $(MERMAID) --configFile "$(WORD_DIAGRAM_CONFIG)" $(if $(PUPPETEER_CONFIG),--puppeteerConfigFile "$(PUPPETEER_CONFIG)") --input "$$f" --output "$$temporary_dir/sdd/sdd-$${n#sdd}.png" --outputFormat png --size "$(IMAGE_SIZE)" --scale "$(IMAGE_SCALE)" || exit 1; \
 	done; \
-	$(TOOL) node config/documentation/render-word-images.mjs "$$temporary_dir/rad" "$$temporary_dir/sdd" "$(IMAGE_DIR)"
+	$(TOOL) node src/render-word-images.mts "$$temporary_dir/rad" "$$temporary_dir/sdd" "$(IMAGE_DIR)"
 
 pdf:
 	@mkdir -p output/pdf
@@ -75,4 +75,5 @@ pdf:
 	cd docs/latex && $(TECTONIC) --outdir ../../output/pdf SDD.tex
 
 docx: install-tools
-	$(TOOL) uv run --with python-docx python3 config/documentation/genera_docx.py
+	$(TOOL) pnpm install --frozen-lockfile
+	$(TOOL) node src/genera_docx.mts
