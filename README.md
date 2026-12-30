@@ -12,15 +12,16 @@ Il repository contiene RAD, SDD e strumenti per generare immagini Mermaid e sorg
 |---|---|
 | `output/docx/RAD.docx` | Analisi dei requisiti: attori, casi d'uso, requisiti e criteri di accettazione. |
 | `output/docx/SDD.docx` | Architettura proposta: componenti, dati, flussi di controllo e verifiche. |
-| `config/documentation/genera_docx.py` | Generatore dei documenti Word con stile e tema Parthenope. |
-| `config/documentation/contenuto_rad.py`, `contenuto_sdd.py` | Contenuto dei due documenti come blocchi modificabili. |
+| `src/genera_docx.mts` | Generatore dei documenti Word con stile e tema Parthenope. |
+| `src/contenuto_rad.mts`, `src/contenuto_sdd.mts` | Contenuto dei due documenti come blocchi modificabili. |
+| `src/render-word-images.mts` | Prepara le immagini dei diagrammi per i documenti Word. |
 | `docs/diagrams/` | Sorgenti Mermaid dei diagrammi inclusi nei documenti. |
 | `docs/images/` | Immagini dei diagrammi generate dai sorgenti Mermaid. |
 | `docs/latex/` | Sorgenti LaTeX di riferimento e grafiche della copertina. |
 | `docs/template/` | Template documentali di riferimento. |
 | `config/documentation/` | Configurazione e strumenti per i diagrammi e i documenti. |
 
-RAD e SDD sono documenti Word generati da sorgenti Python: dopo ogni modifica al contenuto, rigenerare con `make docx` e controllare gli artefatti prodotti. Il repository non esegue controlli automatici di conformità dei documenti.
+RAD e SDD sono documenti Word generati da sorgenti TypeScript: dopo ogni modifica al contenuto, rigenerare con `make docx` e controllare gli artefatti prodotti. Il repository non esegue controlli automatici di conformità dei documenti.
 
 ## Generazione delle immagini e compilazione dei PDF
 
@@ -48,7 +49,7 @@ Prima di condividere la relazione, esaminare le immagini e le pagine generate.
 
 ## Generazione dei documenti Word
 
-RAD e SDD sono scritti nativamente in DOCX con python-docx: il contenuto è definito nei moduli `config/documentation/contenuto_rad.py` e `config/documentation/contenuto_sdd.py` e il generatore `config/documentation/genera_docx.py` applica stili Word reali (Heading, Normal, Caption) e tabelle normali. Entrambi i documenti usano il tema dell'Università Parthenope: font Palatino Linotype, titoli blu, righe e bordi ciano, copertina con logo e blocchi candidati/docente, tabelle con intestazione azzurra e righe alternate. I documenti restano modificabili in Word senza perdere l'impianto.
+RAD e SDD sono scritti nativamente in DOCX con la libreria TypeScript `docx`: il contenuto è definito nei moduli `src/contenuto_rad.mts` e `src/contenuto_sdd.mts` e il generatore `src/genera_docx.mts` applica stili Word reali (Heading, Normal, Caption) e tabelle normali. Entrambi i documenti usano il tema dell'Università Parthenope: font Palatino Linotype, titoli blu, righe e bordi ciano, copertina con logo e blocchi candidati/docente, tabelle con intestazione azzurra e righe alternate. I documenti restano modificabili in Word senza perdere l'impianto.
 
 Per rigenerare entrambi i documenti in `output/docx/`:
 
@@ -62,7 +63,7 @@ Prima di condividere i documenti, esaminare le pagine generate.
 
 | Percorso | Contenuto |
 |---|---|
-| `src/` | Codice applicativo, attualmente assente. |
+| `src/` | Strumenti TypeScript per generare documenti e immagini. |
 | `.agents/skills/` | Istruzioni di lavoro specifiche del progetto. |
 | `.github/` | Configurazione versionata del repository. |
 

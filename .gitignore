@@ -7,4 +7,4 @@ credentials.json
 build/
 target/
 exports/
-config/documentation/node_modules/
+node_modules/
